@@ -1,0 +1,33 @@
+node_modules
+dist
+.DS_Store
+*.local
+.env
+.env.*
+!.env.example
+!.env.desk
+!.env.press
+!.env.gallery
+!.env.studio
+!.env.development
+!.env.production
+coverage
+sim/out
+public/lab-seed.json
+*.sqlite
+*.sqlite-*
+.vite
+# forge (dry-run MockERC20) + pack:press
+cache/
+out/
+broadcast/
+
+# one-off local splice leftovers (not product)
+scripts/library-section.tsx.txt
+scripts/splice-broadsheet.mjs
+scripts/splice-sections.mjs
+scripts/move-filters-rail.mjs
+scripts/_scrub-*.sh
+
+# no face pictures — text broadsheet only
+public/plates/
