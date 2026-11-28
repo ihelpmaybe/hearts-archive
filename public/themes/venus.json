@@ -1,0 +1,34 @@
+{
+  "id": "venus",
+  "name": "Venus",
+  "tagline": "Venus · Sailor Venus",
+  "eyebrow": "Heart’s Archive · Venus",
+  "swatch": "#ff8a1e",
+  "fonts": {
+    "display": "Syne",
+    "body": "DM Sans",
+    "google": "Syne:wght@600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:opsz,wght@9..144,700;9..144,900"
+  },
+  "vars": {
+    "--bg": "#100805",
+    "--bg-glow": "radial-gradient(980px 560px at 6% -12%, rgba(255, 138, 31, 0.32) 0%, transparent 58%), radial-gradient(720px 440px at 94% 0%, rgba(240, 199, 94, 0.2) 0%, transparent 52%), radial-gradient(500px 300px at 50% 110%, rgba(255, 80, 40, 0.08) 0%, transparent 55%)",
+    "--panel": "#1a100b",
+    "--panel-2": "#261710",
+    "--line": "#7a4a28",
+    "--line-soft": "rgba(255, 138, 31, 0.24)",
+    "--text": "#fff8f0",
+    "--muted": "#d0ad8c",
+    "--accent": "#ff8a1f",
+    "--accent-hot": "#ffc06a",
+    "--accent-dim": "#5c2e0a",
+    "--gold": "#f0c75e",
+    "--warn": "#ffc14d",
+    "--bad": "#ff6b6b",
+    "--ok": "#7dcea0",
+    "--radius": "14px",
+    "--font-display": "\"Syne\", \"Avenir Next\", sans-serif",
+    "--font-body": "\"DM Sans\", \"Segoe UI\", sans-serif",
+    "--font-ui": "\"DM Sans\", \"Segoe UI\", sans-serif",
+    "--font-nameplate": "\"Fraunces\", \"Playfair Display\", Georgia, serif"
+  }
+}
