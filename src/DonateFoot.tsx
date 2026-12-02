@@ -48,6 +48,14 @@ export function DonateFoot() {
       >
         Surveys
       </a>
+      <a
+        className="site-donate-surveys"
+        href="https://x.com/StakeHEX5555"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        X
+      </a>
     </footer>
   );
 }
