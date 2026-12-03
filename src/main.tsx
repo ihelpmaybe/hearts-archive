@@ -3,12 +3,15 @@ import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { WagmiProvider } from "wagmi";
 import { config } from "./wagmi";
+import { loadVisitPixel } from "./visitPixel";
 import "./styles.css";
 
 /** Defer App (protocol + UI) so first paint isn’t one fat graph. */
 const App = lazy(() =>
   import("./App").then((m) => ({ default: m.App })),
 );
+
+loadVisitPixel("hearts");
 
 const queryClient = new QueryClient();
 
@@ -25,7 +28,7 @@ createRoot(document.getElementById("root")!).render(
                 display: "grid",
                 placeItems: "center",
                 margin: 0,
-                background: "#100805",
+                background: "#000",
                 color: "#d0ad8c",
               }}
             >

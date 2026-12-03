@@ -19,11 +19,9 @@ import {
   parseUnits,
   type Hash,
 } from "viem";
-import { WalletBar } from "./WalletBar";
-import { DemoWalletBar } from "./DemoWalletBar";
-import { TrezorBar } from "./TrezorBar";
-import { ThemePicker } from "./ThemePicker";
 import { DonateFoot } from "./DonateFoot";
+import { AppMobileTabbar } from "./AppMobileTabbar";
+import { AppRail } from "./AppRail";
 import {
   isDeskFace,
   isGalleryFace,
@@ -42,7 +40,6 @@ import {
 } from "./StudioDesktopGate";
 import { InstallBanner } from "./InstallBanner";
 import { ShowcaseBanner } from "./ShowcaseBanner";
-import { openFaq } from "./FaqPanel";
 import { shareStoryLink } from "./shareStory";
 import {
   DUEL_A,
@@ -114,7 +111,7 @@ import {
   isPublishGuideEntry,
   publishGuideHashForDay,
 } from "./howToGuide";
-import { isLabMode, labOpenedViaQuery, setLabMode } from "./labMode";
+import { isLabMode, setLabMode } from "./labMode";
 import { listCachedLikes, upsertCachedLikes } from "./likesCache";
 import { clearDraft, loadDraft, saveDraft } from "./drafts";
 import {
@@ -160,25 +157,6 @@ import {
   pinToShelf,
   unpinFromShelf,
 } from "./shelf";
-
-/** Retired lab series demo — purge leftover A1 / shelf pins. */
-const RETIRED_LAB_SERIES = new Set([
-  "0xbd0ad0de73324bb9c0f6815921b0862dfce5a631d4f1318b7709ed2736bb7c1d",
-  "0x3a7d71e392474a52d10077191a324d2c88bcefc399dfdf681fb73d92ecbe22da",
-  "0x6c4264d478d900cf7ac4b30e48afb45ab7d511c50cd2427c2e3e9a476bf2f549",
-]);
-
-/** Old labSeed synthetic A1 tx hashes (eee… / fff…). */
-const RETIRED_FAKE_FRONT_TX = new Set([
-  "0x" + "e".repeat(64),
-  "0x" + "f".repeat(64),
-]);
-
-function isRetiredFront(b: FrontBidEntry): boolean {
-  const m = b.manifest.toLowerCase();
-  const h = b.hash.toLowerCase();
-  return RETIRED_LAB_SERIES.has(m) || RETIRED_FAKE_FRONT_TX.has(h);
-}
 import {
   applyLocalBackup,
   buildLocalBackup,
@@ -186,29 +164,8 @@ import {
 } from "./shelfBackup";
 import { collapseSeriesCards } from "./series";
 import { offlineOpenHint } from "./offlineOpen";
-
-type LoadedDoc = {
-  mimeType: string;
-  title?: string;
-  tags?: string[];
-  note?: string;
-  summary?: string;
-  type?: DocType;
-  sha256?: string;
-  encoding?: string;
-  replaces?: string;
-  cw?: boolean;
-  telegram?: string;
-  twitter?: string;
-  tipPrefs?: string;
-  tipWallet?: string;
-  objectUrl: string;
-  size: number;
-  chunkCount: number;
-  manifestHash: Hash;
-  from?: string;
-  postedAt?: number;
-};
+import { isRetiredFront, RETIRED_LAB_SERIES } from "./retiredFront";
+import type { LoadedDoc } from "./loadedDoc";
 
 export function App() {
   const deskFace = isDeskFace();
@@ -2178,311 +2135,72 @@ export function App() {
       )}
       <ShowcaseBanner />
       <InstallBanner />
-      <div className="rail">
-        {tab === "library" && (
-          <details
-            className="filters-drawer filters-drawer--rail"
-            open={mobileToolsOpen}
-            onToggle={(e) => {
-              setMobileToolsOpen(e.currentTarget.open);
-            }}
-          >
-            <summary>Search &amp; tools</summary>
-            <div className="filters-body">
-              <button
-                type="button"
-                className="primary mobile-tools-done"
-                onClick={() => setMobileToolsOpen(false)}
-              >
-                Done
-              </button>
-              <input
-                className="grow"
-                type="text"
-                placeholder="Search…"
-                value={filter}
-                onChange={(e) => setFilter(e.target.value)}
-                spellCheck={false}
-                style={{ maxWidth: "100%", flex: "1 1 14rem" }}
-              />
-              {hasActiveSearch && (
-                <button type="button" className="ghost" onClick={clearSearch}>
-                  Clear
-                </button>
-              )}
-              <select
-                value={typeFilter}
-                onChange={(e) => setTypeFilter(e.target.value)}
-                aria-label="Type"
-              >
-                <option value="text">text</option>
-                <option value="all">all (feed)</option>
-                <option value="json">json</option>
-                <option value="html">html</option>
-                <option value="other">other</option>
-              </select>
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as SearchSort)}
-                aria-label="Sort"
-              >
-                <option value="newest">Newest</option>
-                <option value="oldest">Oldest</option>
-                <option value="title">Title</option>
-                <option value="author">Author</option>
-              </select>
-              <select
-                value={datePreset}
-                onChange={(e) => setDatePreset(e.target.value as DatePreset)}
-                aria-label="Date"
-              >
-                <option value="all">Any time</option>
-                <option value="7d">7d</option>
-                <option value="30d">30d</option>
-              </select>
-              <select
-                value={scope}
-                onChange={(e) => setScope(e.target.value as SearchScope)}
-                aria-label="Scope"
-              >
-                <option value="all">All</option>
-                <option value="local">Local</option>
-              </select>
-              <input
-                type="text"
-                placeholder="Author 0x…"
-                value={authorInput}
-                onChange={(e) => setAuthorInput(e.target.value.trim())}
-                spellCheck={false}
-              />
-              <button
-                type="button"
-                className="ghost"
-                disabled={likesRefreshing || browsing}
-                onClick={() => void refreshLikesOnly()}
-              >
-                {likesRefreshing ? "…" : "Likes"}
-              </button>
-              <button
-                type="button"
-                className="ghost"
-                onClick={() => void exportBackup()}
-              >
-                Export
-              </button>
-              {deskFace && (
-                <button
-                  type="button"
-                  className="ghost"
-                  title="Local sim: two stories outbid — A1 flips, loser becomes A2"
-                  onClick={() => void runA1A2Duel()}
-                >
-                  Sim A1/A2 duel
-                </button>
-              )}
-              <label className="ghost file-btn" title="Import backup JSON">
-                Import
-                <input
-                  type="file"
-                  accept="application/json,.json"
-                  hidden
-                  onChange={(e) => {
-                    const f = e.target.files?.[0];
-                    e.target.value = "";
-                    if (f) void importBackupFile(f);
-                  }}
-                />
-              </label>
-              {(deskFace || labOn || labOpenedViaQuery()) && (
-              <label className="check" title="Demo seed only — not live …feed. Prefer ?lab=1 on Press.">
-                <input
-                  type="checkbox"
-                  checked={labOn}
-                  onChange={(e) => {
-                    const on = e.target.checked;
-                    setLabMode(on);
-                    setLabOn(on);
-                    if (!on) setLabNote(undefined);
-                    else {
-                      void loadLabSeed().then((seed) => {
-                        if (!seed) return;
-                        setLabNote(seed.meta.note);
-                        setLikes((prev) =>
-                          dedupeLikes([...seed.likes, ...prev]),
-                        );
-                        setFronts((prev) => {
-                          const claimed = new Set(
-                            prev.map((b) => frontBidPrintedDay(b)),
-                          );
-                          const extra = seed.fronts.filter(
-                            (f) => !claimed.has(frontBidPrintedDay(f)),
-                          );
-                          return dedupeFrontBids([...prev, ...extra]);
-                        });
-                        setEntries((prev) =>
-                          dedupeBySha256(
-                            mergeShelfAndRemote(seed.entries, prev),
-                          ),
-                        );
-                      });
-                    }
-                  }}
-                />
-                Lab seed (demo)
-              </label>
-              )}
-              <details className="hash-open" style={{ width: "100%" }}>
-                <summary>Open by link</summary>
-                <div className="row">
-                  <input
-                    type="text"
-                    placeholder="Paste 0x… or #/369/0x…"
-                    value={hashInput}
-                    onChange={(e) => setHashInput(e.target.value.trim())}
-                    onKeyDown={(e) => {
-                      if (e.key !== "Enter") return;
-                      const h = parseRouteHash(hashInput);
-                      if (h && !reading) void openShare(h);
-                    }}
-                    spellCheck={false}
-                  />
-                  <button
-                    type="button"
-                    className="primary"
-                    disabled={reading || !parseRouteHash(hashInput)}
-                    onClick={() => {
-                      const h = parseRouteHash(hashInput);
-                      if (h) void openShare(h);
-                    }}
-                  >
-                    {reading ? "…" : "Open"}
-                  </button>
-                </div>
-              </details>
-              <button
-                type="button"
-                className="ghost"
-                onClick={() => {
-                  setMobileToolsOpen(false);
-                  closeReader();
-                  // Let front page remount FAQ before scroll/hash.
-                  requestAnimationFrame(() => openFaq());
-                }}
-              >
-                FAQ
-              </button>
-            </div>
-          </details>
-        )}
-        <div className="rail-actions">
-        {tab === "library" ? (
-          !galleryFace ? (
-          <button
-            type="button"
-            className="ghost rail-act rail-act--write"
-            aria-label={incomplete ? "Write, publish paused" : "Write"}
-            onClick={() => {
-              setMobileToolsOpen(false);
-              setWriteMode("compose");
-              setTab("post");
-            }}
-          >
-            Write
-            {incomplete ? <span className="tab-dot warn" aria-hidden /> : null}
-          </button>
-          ) : (
-          <button
-            type="button"
-            className="ghost rail-act rail-act--write"
-            title="Gallery is read-only"
-            onClick={() =>
-              setCiteMsg("Gallery is read-only — open Press or Studio to publish")
-            }
-          >
-            Write
-          </button>
-          )
-        ) : (
-          <button
-            type="button"
-            className="ghost rail-act rail-act--front"
-            onClick={() => {
-              setWriteMode("compose");
-              setTab("library");
-            }}
-          >
-            Front page
-          </button>
-        )}
-        <button
-          type="button"
-          className="ghost rail-act rail-act--sync"
-          disabled={browsing}
-          onClick={() => void refreshLibrary({ mode: "manual" })}
-        >
-          {browsing ? "…" : "Sync"}
-        </button>
-        <span className="rail-act rail-act--chrome">
-          <ThemePicker />
-        </span>
-        {galleryFace && (
-          <span className="rail-act rail-act--chrome">
-            <DemoWalletBar />
-          </span>
-        )}
-        {studioFace && !walletUiOff && (
-          <span className="rail-act rail-act--chrome">
-            <TrezorBar
-              address={studioAddress}
-              onConnected={(r) => setStudioAddress(r.address)}
-              onDisconnect={() => setStudioAddress(null)}
-            />
-          </span>
-        )}
-        {!walletUiOff && !galleryFace && !studioFace && (
-          <span className="rail-act rail-act--chrome">
-            <WalletBar
-              onUseAsAuthor={(a) => {
-                setAuthorInput(a);
-                setTab("library");
-              }}
-            />
-          </span>
-        )}
-        {deskFace && (
-          <span
-            className="meta rail-lab rail-lab--warn rail-act rail-act--desk"
-            title="DEV ONLY — local sandbox. Real app: Releases → hearts-archive-press.zip → START.cmd"
-          >
-            Desk · DEV ONLY
-          </span>
-        )}
-        {galleryFace && (
-          <span
-            className="meta rail-lab rail-act rail-act--desk"
-            title="Showcase peek — tip via QR; Press/Studio ZIP to publish or spend"
-          >
-            Gallery · showcase
-          </span>
-        )}
-        {studioFace && (
-          <span
-            className="meta rail-lab rail-act rail-act--desk"
-            title="Studio — Trezor Connect + Bridge"
-          >
-            Studio · Trezor
-          </span>
-        )}
-        {!deskFace && !galleryFace && labOn && (
-          <span
-            className="meta rail-lab rail-act rail-act--desk"
-            title="Lab seed on — wallet chrome off until you uncheck Lab"
-          >
-            Lab · wallet off
-          </span>
-        )}
-        </div>
-      </div>
+      <AppRail
+        tab={tab}
+        mobileToolsOpen={mobileToolsOpen}
+        setMobileToolsOpen={setMobileToolsOpen}
+        filter={filter}
+        setFilter={setFilter}
+        hasActiveSearch={hasActiveSearch}
+        clearSearch={clearSearch}
+        typeFilter={typeFilter}
+        setTypeFilter={setTypeFilter}
+        sortBy={sortBy}
+        setSortBy={setSortBy}
+        datePreset={datePreset}
+        setDatePreset={setDatePreset}
+        scope={scope}
+        setScope={setScope}
+        authorInput={authorInput}
+        setAuthorInput={setAuthorInput}
+        likesRefreshing={likesRefreshing}
+        browsing={browsing}
+        refreshLikesOnly={refreshLikesOnly}
+        exportBackup={exportBackup}
+        deskFace={deskFace}
+        runA1A2Duel={runA1A2Duel}
+        importBackupFile={importBackupFile}
+        labOn={labOn}
+        onLabToggle={(on) => {
+          setLabMode(on);
+          setLabOn(on);
+          if (!on) setLabNote(undefined);
+          else {
+            void loadLabSeed().then((seed) => {
+              if (!seed) return;
+              setLabNote(seed.meta.note);
+              setLikes((prev) => dedupeLikes([...seed.likes, ...prev]));
+              setFronts((prev) => {
+                const claimed = new Set(
+                  prev.map((b) => frontBidPrintedDay(b)),
+                );
+                const extra = seed.fronts.filter(
+                  (f) => !claimed.has(frontBidPrintedDay(f)),
+                );
+                return dedupeFrontBids([...prev, ...extra]);
+              });
+              setEntries((prev) =>
+                dedupeBySha256(mergeShelfAndRemote(seed.entries, prev)),
+              );
+            });
+          }
+        }}
+        hashInput={hashInput}
+        setHashInput={setHashInput}
+        reading={reading}
+        openShare={openShare}
+        closeReader={closeReader}
+        galleryFace={galleryFace}
+        incomplete={incomplete}
+        setWriteMode={setWriteMode}
+        setTab={setTab}
+        setCiteMsg={setCiteMsg}
+        refreshLibrary={refreshLibrary}
+        studioFace={studioFace}
+        walletUiOff={walletUiOff}
+        studioAddress={studioAddress}
+        setStudioAddress={setStudioAddress}
+      />
 
       <ArchiveUiProvider
         value={{
@@ -2621,102 +2339,19 @@ export function App() {
 
       <DonateFoot />
 
-      <nav className="mobile-tabbar" aria-label="App">
-        <button
-          type="button"
-          className={
-            tab === "library" && !mobileToolsOpen
-              ? "mobile-tab is-active"
-              : "mobile-tab"
-          }
-          aria-current={
-            tab === "library" && !mobileToolsOpen ? "page" : undefined
-          }
-          onClick={() => {
-            setMobileToolsOpen(false);
-            setWriteMode("compose");
-            setTab("library");
-            closeReader();
-          }}
-        >
-          <span className="mobile-tab-ico" aria-hidden="true">
-            ▦
-          </span>
-          <span className="mobile-tab-label">Paper</span>
-        </button>
-        <button
-          type="button"
-          className={
-            mobileToolsOpen ? "mobile-tab is-active" : "mobile-tab"
-          }
-          aria-pressed={mobileToolsOpen}
-          onClick={() => {
-            if (tab !== "library") {
-              setWriteMode("compose");
-              setTab("library");
-            }
-            setMobileToolsOpen((open) => !open);
-          }}
-        >
-          <span className="mobile-tab-ico" aria-hidden="true">
-            ⌕
-          </span>
-          <span className="mobile-tab-label">Search</span>
-        </button>
-        <button
-          type="button"
-          className={
-            tab === "post" ? "mobile-tab is-active" : "mobile-tab"
-          }
-          aria-current={tab === "post" ? "page" : undefined}
-          aria-label={
-            galleryFace
-              ? "Write unavailable in Gallery"
-              : incomplete
-                ? "Write, publish paused"
-                : "Write"
-          }
-          onClick={() => {
-            setMobileToolsOpen(false);
-            if (galleryFace) {
-              setCiteMsg(
-                "Gallery is read-only — open Press or Studio to publish",
-              );
-              return;
-            }
-            setWriteMode("compose");
-            setTab("post");
-          }}
-        >
-          <span className="mobile-tab-ico" aria-hidden="true">
-            ✎
-          </span>
-          <span className="mobile-tab-label">
-            Write
-            {incomplete && !galleryFace ? (
-              <span className="tab-dot warn" aria-hidden />
-            ) : null}
-          </span>
-          {incomplete && !galleryFace ? (
-            <span className="sr-only">Publish paused — open Write to finish</span>
-          ) : null}
-        </button>
-        <button
-          type="button"
-          className={browsing ? "mobile-tab is-busy" : "mobile-tab"}
-          disabled={browsing}
-          aria-busy={browsing}
-          aria-label={browsing ? "Syncing" : "Sync from Pulse"}
-          onClick={() => void refreshLibrary({ mode: "manual" })}
-        >
-          <span className="mobile-tab-ico" aria-hidden="true">
-            ↻
-          </span>
-          <span className="mobile-tab-label">
-            {browsing ? "…" : "Sync"}
-          </span>
-        </button>
-      </nav>
+      <AppMobileTabbar
+        tab={tab}
+        mobileToolsOpen={mobileToolsOpen}
+        setMobileToolsOpen={setMobileToolsOpen}
+        setWriteMode={setWriteMode}
+        setTab={setTab}
+        closeReader={closeReader}
+        galleryFace={galleryFace}
+        incomplete={incomplete}
+        setCiteMsg={setCiteMsg}
+        browsing={browsing}
+        refreshLibrary={refreshLibrary}
+      />
       <span className="app-build" aria-hidden="true">
         v{APP_VERSION}
       </span>

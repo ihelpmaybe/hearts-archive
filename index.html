@@ -7,18 +7,18 @@
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#100805" />
+    <meta name="theme-color" content="#000" />
     <!-- Hard dark first paint — never cream before theme packs land. -->
     <style id="ha-boot-paint">
       html {
         color-scheme: dark;
-        background: #100805 !important;
+        background: #000 !important;
         color: #fff8f0;
       }
       html,
       body,
       #root {
-        background: #100805 !important;
+        background: #000 !important;
         color: #fff8f0;
       }
       .boot-shell {
@@ -26,7 +26,7 @@
         display: grid;
         place-items: center;
         margin: 0;
-        background: #100805 !important;
+        background: #000 !important;
         color: #d0ad8c !important;
         font: 0.95rem/1.4 system-ui, sans-serif;
       }
@@ -41,8 +41,8 @@
           document.documentElement.setAttribute("data-theme", id);
         } catch (e) {}
         document.documentElement.style.colorScheme = "dark";
-        document.documentElement.style.backgroundColor = "#100805";
-        if (document.body) document.body.style.backgroundColor = "#100805";
+        document.documentElement.style.backgroundColor = "#000";
+        if (document.body) document.body.style.backgroundColor = "#000";
       })();
     </script>
     <meta
