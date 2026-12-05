@@ -1,0 +1,105 @@
+/* Paper controls B */
+.meta {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 0.3rem 0 0.65rem;
+}
+
+.chunks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.35rem;
+  margin: 0.6rem 0;
+}
+
+.chip {
+  font-size: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.3rem 0.4rem;
+  background: var(--bg);
+}
+
+.chip.done {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+.chip.signing,
+.chip.confirming {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+.chip.error {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.status {
+  font-size: 0.85rem;
+  margin: 0.4rem 0;
+}
+.status.bad {
+  color: var(--bad);
+}
+.tip-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.45rem 0 0.35rem;
+}
+
+.tip-bar input[type="text"] {
+  max-width: 5rem;
+}
+
+.tip-bar select {
+  max-width: 7rem;
+}
+
+.tip-bar .tip-custom {
+  flex: 1 1 12rem;
+  max-width: 100%;
+  margin: 0;
+}
+
+.series-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.series-badge {
+  font-weight: 600;
+  font-size: 0.78em;
+  color: var(--accent-hot);
+  margin-left: 0.2rem;
+}
+
+label.file-btn {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+}
+
+.live-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+  padding: 0.45rem 0.5rem;
+  border: 1px solid var(--ok);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--ok) 12%, transparent);
+}
+
+.reader-live {
+  margin: 0 0 0.55rem;
+}
+

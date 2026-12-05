@@ -31,3 +31,11 @@ scripts/_scrub-*.sh
 
 # no face pictures — text broadsheet only
 public/plates/
+
+# one-off peel helpers (local only)
+scripts/_peel_*.py
+scripts/_wire_*.py
+scripts/_extract_*.py
+scripts/_scrub_*.py
+scripts/_fix_peel_*.py
+

@@ -1,0 +1,57 @@
+/* :root tokens + body */
+/* from styles.css L1-282 */
+/* Defaults = Venus (dark) — matches theme index default; packs override after load.
+   Light newsprint used to live here and caused a white flash before theme JS. */
+:root {
+  --bg: #100805;
+  --bg-glow: radial-gradient(980px 560px at 6% -12%, rgba(255, 138, 31, 0.32) 0%, transparent 58%),
+    radial-gradient(720px 440px at 94% 0%, rgba(240, 199, 94, 0.2) 0%, transparent 52%),
+    radial-gradient(500px 300px at 50% 110%, rgba(255, 80, 40, 0.08) 0%, transparent 55%);
+  --panel: #1a100b;
+  --panel-2: #261710;
+  --line: #7a4a28;
+  --line-soft: rgba(255, 138, 31, 0.24);
+  --text: #fff8f0;
+  --muted: #d0ad8c;
+  --accent: #ff8a1f;
+  --accent-hot: #ffc06a;
+  --accent-dim: #5c2e0a;
+  --gold: #f0c75e;
+  --warn: #ffc14d;
+  --bad: #ff6b6b;
+  --ok: #7dcea0;
+  --radius: 14px;
+  --font-display: "Syne", "Avenir Next", sans-serif;
+  --font-body: "DM Sans", "Segoe UI", sans-serif;
+  --font-ui: "DM Sans", "Segoe UI", sans-serif;
+  --font-nameplate: "Fraunces", "Playfair Display", Georgia, serif;
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: dark;
+  line-height: 1.45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent-hot) 28%, transparent);
+  color: var(--text);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  background-image: var(--bg-glow);
+  background-attachment: fixed;
+  -webkit-tap-highlight-color: transparent;
+}
+

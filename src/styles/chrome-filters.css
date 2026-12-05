@@ -1,0 +1,117 @@
+/* Rail filters / deck / hash-open — peeled from chrome-wallet.css */
+.edition-back {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  margin: 0 0 0.85rem;
+}
+
+.tab-dot {
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.panel.page {
+  min-height: min(68vh, 780px);
+}
+
+.deck {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-ui);
+}
+
+.deck .grow {
+  flex: 1 1 14rem;
+  min-width: 12rem;
+}
+
+.filters-drawer {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  opacity: 0.85;
+  color: var(--muted);
+}
+
+.filters-drawer--rail {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: min(100%, 52rem);
+}
+
+.filters-drawer--rail[open] {
+  flex: 1 1 100%;
+  order: 2;
+  width: 100%;
+}
+
+.filters-drawer > summary {
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.filters-drawer > summary::-webkit-details-marker {
+  display: none;
+}
+
+.filters-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+  padding: 0.65rem 0 0.15rem;
+  border-top: 1px solid var(--line-soft);
+}
+
+.filters-body select,
+.filters-body input[type="text"] {
+  max-width: 9.5rem;
+}
+
+.library-split {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.95fr) minmax(380px, 1.4fr);
+  gap: 1.1rem 1.35rem;
+  align-items: start;
+  margin-top: 0.15rem;
+}
+
+.hash-open {
+  margin: 0 0 0.55rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.hash-open summary {
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+}
+
+.hash-open summary::-webkit-details-marker {
+  display: none;
+}
+
+.hash-open summary::before {
+  content: "▸ ";
+  color: var(--gold);
+}
+
+.hash-open[open] summary::before {
+  content: "▾ ";
+}
+
+.hash-open .row {
+  margin-top: 0.4rem;
+}

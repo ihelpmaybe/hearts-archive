@@ -1,0 +1,117 @@
+/* Skip / offline / install banners */
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.5rem;
+  z-index: 100;
+  padding: 0.4rem 0.65rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  text-decoration: none;
+  transform: translateY(-140%);
+  transition: transform 0.15s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.offline-banner {
+  margin: 0 0 0.45rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--warn) 55%, var(--line));
+  background: color-mix(in srgb, var(--warn) 12%, transparent);
+  color: var(--warn);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+}
+
+.showcase-banner {
+  margin: 0 0 0.45rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--warn) 65%, var(--line));
+  background: color-mix(in srgb, var(--warn) 16%, var(--panel));
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.showcase-banner a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.showcase-banner code {
+  font-size: 0.85em;
+}
+
+.install-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.75rem;
+  margin: 0 0 0.45rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--line-soft);
+  background: var(--panel-2);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+}
+
+.install-banner-acts {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.tip-qr {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.65rem 0.85rem;
+  align-items: start;
+  margin: 0.55rem 0 0.25rem;
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.tip-qr-canvas {
+  display: block;
+  width: 128px;
+  height: 128px;
+  background: #fffaf3;
+}
+
+.tip-qr-meta {
+  min-width: 0;
+}
+
+.tip-qr-details {
+  margin-top: 0.35rem;
+}
+
+.studio-desktop-gate {
+  max-width: 28rem;
+  margin: 12vh auto;
+  padding: 1.25rem 1.1rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-family: var(--font-ui);
+}
+
+.studio-desktop-gate h1 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  margin: 0 0 0.65rem;
+}
+
+@media (max-width: 520px) {
+  .tip-qr {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+}
+

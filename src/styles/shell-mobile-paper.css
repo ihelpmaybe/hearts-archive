@@ -1,0 +1,110 @@
+/* Mobile paper / reader / compose — peeled from shell-mobile.css */
+@media (max-width: 720px) {
+  .masthead {
+    margin-bottom: 0.1rem;
+  }
+
+  .nameplate {
+    font-size: clamp(1.55rem, 9vw, 2.15rem);
+    margin: 0.2rem 0 0.15rem;
+  }
+
+  .edition-day-nav {
+    margin-bottom: 0.25rem;
+  }
+
+  .section-pages {
+    gap: 0.35rem;
+    margin: 0.35rem 0 0.55rem;
+  }
+
+  .section-pages button {
+    min-height: 2.5rem;
+    min-width: 2.5rem;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.85rem;
+  }
+
+  .a1-hed {
+    font-size: clamp(1.35rem, 6.5vw, 1.85rem);
+    line-height: 1.12;
+  }
+
+  .story-item,
+  .a1-lead {
+    padding: 0.55rem 0;
+  }
+
+  .reader-actions .ghost,
+  .reader-actions .primary,
+  .reader-actions button {
+    min-height: 2.75rem;
+    font-size: 0.9rem;
+    flex: 1 1 auto;
+  }
+
+  .front-bid-bar {
+    gap: 0.45rem;
+    padding: 0.55rem 0;
+  }
+
+  .front-bid-bar input,
+  .front-bid-bar button {
+    min-height: 2.75rem;
+    font-size: 1rem;
+  }
+
+  .front-bid-bar .primary {
+    width: 100%;
+  }
+
+  .post-layout {
+    gap: 0.75rem;
+  }
+
+  .post-compose textarea,
+  .post-compose input,
+  .post-meta-field input,
+  .post-meta-field select {
+    font-size: 1rem;
+    min-height: 2.75rem;
+  }
+
+  .post-compose textarea {
+    min-height: 11rem;
+  }
+
+  .post-actions {
+    position: sticky;
+    bottom: calc(var(--mobile-tabbar-h) + env(safe-area-inset-bottom, 0px) + 0.35rem);
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.55rem 0.15rem;
+    margin: 0.5rem -0.15rem 0;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .post-actions .primary,
+  .post-actions .ghost {
+    min-height: 2.85rem;
+    font-size: 0.95rem;
+  }
+
+  .edition-back {
+    min-height: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .toast {
+    bottom: calc(var(--mobile-tabbar-h) + 0.75rem + env(safe-area-inset-bottom, 0px));
+    left: 0.75rem;
+    right: 0.75rem;
+  }
+
+  .money-strip-legend {
+    font-size: 0.78rem;
+  }
+}
