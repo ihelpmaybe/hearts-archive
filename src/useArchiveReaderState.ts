@@ -1,5 +1,5 @@
 /** Reader / library browse surface state — peeled from App. */
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Hash } from "viem";
 import type { ArchiveEntry } from "./archive";
 import type { LoadedDoc } from "./loadedDoc";
@@ -17,6 +17,10 @@ export function useArchiveReaderState() {
   const [expandSeries] = useState<Set<string>>(() => new Set());
 
   const entriesRef = useRef(entries);
+  useEffect(() => {
+    entriesRef.current = entries;
+  }, [entries]);
+
   const openHashRef = useRef<string | null>(null);
   const loadRef = useRef<
     (h: Hash, opts?: { goRead?: boolean }) => Promise<boolean>

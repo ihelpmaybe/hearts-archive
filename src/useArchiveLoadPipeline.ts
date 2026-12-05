@@ -16,6 +16,9 @@ export function useArchiveLoadPipeline(
   loadHost: () => loadApi.LoadHost,
   refs: Refs,
 ) {
+  const loadRef = refs.loadRef;
+  const refreshLibraryRef = refs.refreshLibraryRef;
+
   const load = useCallback(
     async (manifestHash: Hash, opts?: { goRead?: boolean }) =>
       loadApi.loadDocument(loadHost(), manifestHash, opts),
@@ -24,8 +27,8 @@ export function useArchiveLoadPipeline(
   );
 
   useEffect(() => {
-    refs.loadRef.current = load;
-  }, [load, refs.loadRef]);
+    loadRef.current = load;
+  }, [load]); // loadRef is stable
 
   const loadLocalLibrary = useCallback(async () => {
     await loadApi.loadLocalLibrary(loadHost());
@@ -41,8 +44,8 @@ export function useArchiveLoadPipeline(
   );
 
   useEffect(() => {
-    refs.refreshLibraryRef.current = refreshLibrary;
-  }, [refreshLibrary, refs.refreshLibraryRef]);
+    refreshLibraryRef.current = refreshLibrary;
+  }, [refreshLibrary]); // refreshLibraryRef is stable
 
   const openShare = useCallback(async (h: Hash) => {
     await loadApi.openShare(loadHost(), h);
