@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useMemo, useState } from "react";
+﻿import { useCallback, useMemo, useState } from "react";
 import type { Hash } from "viem";
 import { ArchiveAppFrame } from "./ArchiveAppFrame";
 import {
@@ -58,10 +58,6 @@ export function App() {
   const wrongChain = w.wrongChainInjected;
   /** Desk: local publish. Gallery: read-only. Press/Studio: wallets unless Lab. */
   const walletUiOff = deskFace || sh.labOn;
-
-  useEffect(() => {
-    r.entriesRef.current = r.entries;
-  }, [r.entries, r.entriesRef]);
 
   const refreshRecentLocal = useCallback(async () => {
     const next = await listCachedSummaries();

@@ -10,10 +10,10 @@ type Props = {
 };
 
 export function WalletBar({ onUseAsAuthor }: Props) {
-  const wb = useWalletBarState();
+  const { rootRef, ...wb } = useWalletBarState();
 
   return (
-    <div className="wallet-bar" ref={wb.rootRef}>
+    <div className="wallet-bar" ref={rootRef}>
       <div className="wallet-bar-main">
         {wb.isConnected && wb.address ? (
           <div className="wallet-chip-wrap">
