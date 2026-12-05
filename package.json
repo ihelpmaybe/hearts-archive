@@ -5,6 +5,12 @@
   "description": "Heart’s Archive — on-chain newspaper for PulseChain (text stories + PLS A1 bids at 0x…feed)",
   "license": "UNLICENSED",
   "type": "module",
+  "overrides": {
+    "cross-spawn": "7.1.2",
+    "minimatch@11": "11.0.10",
+    "tar": "8.1.3",
+    "ws": "8.23.1"
+  },
   "homepage": "https://github.com/ihelpmaybe/hearts-archive#readme",
   "bugs": {
     "url": "https://github.com/ihelpmaybe/hearts-archive/issues"
