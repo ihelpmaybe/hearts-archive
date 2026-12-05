@@ -1,0 +1,159 @@
+/* Interior reader */
+﻿/* Interior / reader / money / cards — write-preview + compose peeled out */
+/* Interior page (after you leave the front) */
+.interior {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 0.5rem 0 2rem;
+}
+
+.interior-back {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.interior-back:hover {
+  color: var(--accent-hot);
+}
+
+.preview-local-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.85rem;
+  margin: 0 0 0.75rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--accent, #c4a35a) 12%, var(--bg));
+}
+
+
+.interior .doc-title {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  margin: 0 0 0.5rem;
+}
+
+.interior .preview pre {
+  font-size: 1.12rem;
+  line-height: 1.65;
+  column-count: 1;
+}
+
+@media (max-width: 900px) {
+  .a1-grid {
+    grid-template-columns: 1fr;
+  }
+  .a1-col {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 0.65rem;
+    margin-top: 0.35rem;
+  }
+  .a1-col:first-child {
+    border-top: 0;
+    padding-top: 0;
+    margin-top: 0;
+  }
+  .briefs-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .briefs-row {
+    grid-template-columns: 1fr;
+  }
+  .briefs-row .story-item {
+    border-right: 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .edition-line,
+  .ornament-bar:not(.ornament-bar--days) {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 0.2rem;
+  }
+  .edition-line > :first-child,
+  .edition-line > :last-child {
+    text-align: center;
+  }
+  /* Keep Past / Today / Next as one clear strip — never stack */
+  .ornament-bar--days {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.2rem;
+  }
+  .ornament-bar--days > .edition-day-btn:first-child,
+  .ornament-bar--days > .edition-day-btn:nth-child(2),
+  .ornament-bar--days > .edition-day-btn:last-child {
+    justify-self: stretch;
+    justify-content: center;
+    text-align: center;
+    padding: 0.55rem 0.2rem;
+    min-height: 3.1rem;
+  }
+  .edition-day-caption {
+    font-size: 0.74rem;
+  }
+  .edition-day-hint {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.68rem;
+  }
+  .edition-day-label {
+    font-size: 0.78rem;
+  }
+  .edition-day-date {
+    font-size: 0.6rem;
+  }
+  .edition-day-status {
+    font-size: 0.55rem;
+  }
+  .edition-day-chev {
+    font-size: 1.15rem;
+  }
+
+  /* Mobile paper: stack A face, keep bid chrome usable */
+  .a1-grid,
+  .a1-grid--secondary,
+  .press-secondary {
+    grid-template-columns: 1fr !important;
+  }
+  .library-reader {
+    position: static;
+    max-height: none;
+    border-left: 0;
+    padding-left: 0;
+    margin-top: 0.75rem;
+  }
+  .front-bid-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .front-bid-bar input[type="text"],
+  .front-bid-bar input[type="date"] {
+    max-width: none;
+    width: 100%;
+  }
+  .reader-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .money-strip-legend {
+    font-size: 0.72rem;
+    line-height: 1.35;
+  }
+  .nameplate {
+    font-size: clamp(1.4rem, 8vw, 2rem);
+  }
+}
+

@@ -1,0 +1,120 @@
+/* Paper remainder */
+.story-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.story-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--line-soft);
+  border-radius: 0;
+  background: transparent;
+  padding: 0.45rem 0 0.55rem;
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+}
+
+.story-item:last-child {
+  border-bottom: 0;
+}
+
+.story-item:hover .story-hed,
+.story-item:hover .a1-col-hed,
+.story-item:hover .mid-hed {
+  text-decoration: underline;
+  text-underline-offset: 0.08em;
+}
+
+.story-hed {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  margin: 0 0 0.3rem;
+}
+
+.story-item.lead-col {
+  border-bottom: 0;
+  padding-top: 0;
+}
+
+.mid-wrap {
+  border-bottom: 0;
+  padding-top: 0;
+}
+
+.mid-dek-top {
+  margin-bottom: 0.55rem;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.mid-hed {
+  font-size: 1.25rem;
+  text-align: right;
+  margin: 0.35rem 0 0.45rem;
+  line-height: 1.05;
+}
+
+.right-hed {
+  font-size: 1.15rem;
+  margin-bottom: 0.45rem;
+}
+
+.story-dek {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  line-height: 1.4;
+  margin: 0 0 0.3rem;
+  color: var(--text);
+}
+
+.story-meta {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.briefs-band {
+  margin-top: 0.75rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--line);
+}
+
+.briefs-band .a1-col-hed {
+  margin-bottom: 0.4rem;
+}
+
+.briefs-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0 0.85rem;
+}
+
+.briefs-row .story-item {
+  border-bottom: 0;
+  border-right: 1px solid var(--line-soft);
+  padding-right: 0.75rem;
+}
+
+.briefs-row .story-item:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+.briefs-row .story-hed {
+  font-size: 0.98rem;
+}
+

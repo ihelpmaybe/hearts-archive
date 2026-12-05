@@ -1,0 +1,94 @@
+/* Toast / focus / motion */
+.toast {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ok);
+  font-size: 0.85rem;
+  font-family: var(--font-ui);
+  z-index: 80;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+  animation: toast-in 0.22s ease-out;
+}
+
+.reader-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 0.65rem;
+  font-family: var(--font-ui);
+}
+
+.reader-empty {
+  font-family: var(--font-ui);
+  color: var(--muted);
+  padding: 1.5rem 0;
+}
+
+a {
+  color: var(--accent-hot);
+}
+
+/* Keyboard focus — don’t strip rings without a replacement */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+button:focus-visible,
+.ghost:focus-visible,
+.primary:focus-visible,
+.edition-day-btn:focus-visible,
+.mobile-tab:focus-visible {
+  outline: 2px solid var(--accent-hot);
+  outline-offset: 2px;
+}
+
+/* Home-screen / installed PWA */
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  body {
+    min-height: 100dvh;
+    min-height: -webkit-fill-available;
+  }
+  .app {
+    padding-top: max(0.35rem, env(safe-area-inset-top, 0px));
+  }
+}
+
+/* ── Motion kit (respect reduced motion) ── */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sync-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.library-page .broadsheet,
+.library-reader .article-body {
+  animation: fade-up 0.22s ease-out;
+}
+

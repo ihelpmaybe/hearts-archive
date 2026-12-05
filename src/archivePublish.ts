@@ -1,216 +1,27 @@
-/** Compose / preview / publish — peeled from App. */
+/** Compose publish / preview / local test — peels + chain publish. */
 import { pulsechain } from "wagmi/chains";
-import type { Hash } from "viem";
 import { packArticle } from "./articleFormat";
-import { LAB_FROM } from "./uiBits";
-import { dedupeBySha256, dedupeFrontBids, type ArchiveEntry, type FrontBidEntry } from "./archive";
 import { findCatalogBySha256, upsertCatalog } from "./catalog";
 import { putCachedDoc } from "./cache";
-import { clearDraft } from "./drafts";
 import {
   clearIncomplete,
   loadIncomplete,
   saveIncomplete,
-  type IncompletePublish,
 } from "./incomplete";
-import {
-  isOpenPrintedDay,
-  shiftUtcDay,
-  utcTodayKey,
-  type EditionView,
-} from "./editions";
 import {
   parseTags,
   publishPrepared,
   sharePath,
-  sha256Hex,
-  type ChunkProgress,
-  type DocType,
-  type PreparedPublish,
 } from "./protocol";
-import { listShelf, mergeShelfAndRemote, pinToShelf } from "./shelf";
+import { listShelf, pinToShelf } from "./shelf";
 import { isAddressLike } from "./tipTokens";
+import type { PublishHost } from "./archivePublishHost";
+import { resetCompose } from "./archivePublishCompose";
+import { publishLocalTest } from "./archivePublishLocal";
 
-export type PublishHost = {
-  readOnlyFace: boolean;
-  walletUiOff: boolean;
-  studioFace: boolean;
-  isConnected: boolean;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  walletClient: any;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  publicClient: any;
-  address?: `0x${string}`;
-  chainId?: number;
-  pictureText: string;
-  bodyText: string;
-  title: string;
-  tagsRaw: string;
-  summary: string;
-  lang: string;
-  license: string;
-  replaces: string;
-  telegram: string;
-  twitter: string;
-  tipWallet: string;
-  bidForDay: string;
-  publishSource: File | null;
-  prepared: PreparedPublish | null;
-  costWei: bigint | null;
-  plsBalance?: { value: bigint };
-  incomplete: IncompletePublish | null;
-  chunks: ChunkProgress[];
-  entries: ArchiveEntry[];
-  setWriteMode: (m: "compose" | "preview") => void;
-  setPubError: (s: string | null) => void;
-  setTitle: (s: string) => void;
-  setBodyText: (s: string) => void;
-  setPictureText: (s: string) => void;
-  setTagsRaw: (s: string) => void;
-  setSummary: (s: string) => void;
-  setLang: (s: string) => void;
-  setLicense: (s: string) => void;
-  setReplaces: (s: string) => void;
-  setTelegram: (s: string) => void;
-  setTwitter: (s: string) => void;
-  setTipWallet: (s: string) => void;
-  setChunks: (v: ChunkProgress[] | ((prev: ChunkProgress[]) => ChunkProgress[])) => void;
-  setPublishing: (v: boolean) => void;
-  setBidForDay: (d: string) => void;
-  setFronts: (fn: (prev: FrontBidEntry[]) => FrontBidEntry[]) => void;
-  setEntries: (fn: (prev: ArchiveEntry[]) => ArchiveEntry[]) => void;
-  setLastManifest: (h: Hash | null) => void;
-  setEditionDay: (d: EditionView) => void;
-  setTab: (t: "library" | "post") => void;
-  setCiteMsg: (s: string | null) => void;
-  setIncomplete: (row: IncompletePublish | null) => void;
-  closeReader: () => void;
-  refreshRecentLocal: () => void | Promise<void>;
-  load: (manifestHash: Hash, opts?: { goRead?: boolean }) => Promise<boolean>;
-  refreshLibrary: (opts?: { mode?: "manual" | "publish" }) => Promise<void>;
-};
-
-export function previewLocalPost(h: PublishHost) {
-  const packed = packArticle(h.pictureText, h.bodyText);
-  if (!packed.trim() || packed === " ") {
-    h.setPubError("Add a picture and/or body first.");
-    return;
-  }
-  h.setPubError(null);
-  h.setWriteMode("preview");
-}
-
-export function resetCompose(h: PublishHost) {
-  clearDraft();
-  h.setWriteMode("compose");
-  h.setTitle("");
-  h.setBodyText("");
-  h.setPictureText("");
-  h.setTagsRaw("");
-  h.setSummary("");
-  h.setLang("");
-  h.setLicense("");
-  h.setReplaces("");
-  h.setTelegram("");
-  h.setTwitter("");
-  h.setTipWallet("");
-  h.setChunks([]);
-  h.setPubError(null);
-}
-
-/** Test publish: local shelf + A1 bid on current Open day. No wallet. */
-export async function publishLocalTest(h: PublishHost) {
-  const packed = packArticle(h.pictureText, h.bodyText);
-  if (!packed.trim() || packed === " ") {
-    h.setPubError("Add a picture and/or body first.");
-    return;
-  }
-  h.setPublishing(true);
-  h.setPubError(null);
-  try {
-    const bytes = new TextEncoder().encode(packed);
-    const digest = await sha256Hex(bytes);
-    const manifestHash = (`0x${digest}`) as Hash;
-    const mimeType = "text/plain;charset=utf-8";
-    const now = Math.floor(Date.now() / 1000);
-    const t = (h.title.trim() || "(test)").slice(0, 72);
-    const tags = parseTags(h.tagsRaw);
-    const forDay = isOpenPrintedDay(h.bidForDay)
-      ? h.bidForDay
-      : shiftUtcDay(utcTodayKey(), 1);
-    h.setBidForDay(forDay);
-    const shelfRow = {
-      hash: manifestHash,
-      from: LAB_FROM,
-      timeStamp: now,
-      title: t,
-      mimeType,
-      type: "text" as DocType,
-      tags,
-      summary: h.summary.trim().slice(0, 80) || undefined,
-      sha256: `0x${digest}`,
-      encoding: "raw" as const,
-      replaces: h.replaces.trim() || undefined,
-      chunkCount: 1,
-      kind: "pulse-archive" as const,
-      cw: false,
-    };
-    pinToShelf(shelfRow);
-    await upsertCatalog([shelfRow]);
-    await putCachedDoc({
-      hash: manifestHash,
-      mimeType,
-      title: t,
-      tags,
-      summary: shelfRow.summary,
-      type: "text",
-      sha256: shelfRow.sha256,
-      encoding: "raw",
-      replaces: shelfRow.replaces,
-      cw: false,
-      telegram: h.telegram.trim().replace(/^@+/g, "") || undefined,
-      twitter: h.twitter.trim().replace(/^@+/g, "") || undefined,
-      tipWallet:
-        h.tipWallet.trim() && isAddressLike(h.tipWallet.trim())
-          ? h.tipWallet.trim().toLowerCase()
-          : undefined,
-      from: LAB_FROM,
-      postedAt: now,
-      chunkCount: 1,
-      bytes: bytes.buffer.slice(
-        bytes.byteOffset,
-        bytes.byteOffset + bytes.byteLength,
-      ) as ArrayBuffer,
-      savedAt: Date.now(),
-    });
-    h.setFronts((prev) =>
-      dedupeFrontBids([
-        {
-          hash: (`0x${digest.slice(0, 63)}a`) as Hash,
-          from: LAB_FROM,
-          timeStamp: now,
-          manifest: manifestHash,
-          valueWei: 25n * 10n ** 18n,
-          forDay,
-        },
-        ...prev,
-      ]),
-    );
-    h.setEntries((prev) =>
-      dedupeBySha256(mergeShelfAndRemote(listShelf(), prev)),
-    );
-    h.setLastManifest(manifestHash);
-    resetCompose(h);
-    h.closeReader();
-    h.setEditionDay(forDay);
-    h.setTab("library");
-    void h.refreshRecentLocal();
-  } catch (e) {
-    h.setPubError(e instanceof Error ? e.message : String(e));
-  } finally {
-    h.setPublishing(false);
-  }
-}
+export type { PublishHost } from "./archivePublishHost";
+export { previewLocalPost, resetCompose } from "./archivePublishCompose";
+export { publishLocalTest } from "./archivePublishLocal";
 
 export function clickPublish(h: PublishHost) {
   if (h.readOnlyFace) {

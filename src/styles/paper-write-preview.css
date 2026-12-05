@@ -1,0 +1,70 @@
+﻿/* Write → Preview face — peeled from paper-interior.css */
+/* Write → Preview: A1 + inside thumbnails + full article */
+.write-preview {
+  max-width: min(72rem, 100%);
+  margin: 0 auto;
+  padding: 0.25rem 0 2rem;
+}
+
+.write-preview-faces {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(16rem, 0.75fr);
+  gap: 0.75rem 1rem;
+  margin: 0 0 1.25rem;
+  align-items: start;
+}
+
+.write-preview-face {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.55rem 0.7rem 0.7rem;
+  background: var(--panel);
+  min-width: 0;
+}
+
+.write-preview-face .side-label {
+  margin-bottom: 0.45rem;
+}
+
+.write-preview-mock {
+  pointer-events: none;
+  user-select: none;
+}
+
+.write-preview-face--a1 .a1-hed {
+  font-size: clamp(1.35rem, 3vw, 2rem);
+}
+
+.write-preview-face--inside .lead-col {
+  cursor: default;
+}
+
+.write-preview-note {
+  margin: 0.45rem 0 0;
+}
+
+.write-preview .article-preview {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--line);
+}
+
+.write-preview-dek {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.write-preview .article-body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-x: hidden;
+}
+
+@media (max-width: 720px) {
+  .write-preview-faces {
+    grid-template-columns: 1fr;
+  }
+}
