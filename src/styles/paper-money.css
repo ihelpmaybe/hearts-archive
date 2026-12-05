@@ -1,0 +1,84 @@
+﻿/* Money strip + A1 bid bar — peeled from paper-interior.css */
+.money-strip {
+  margin: 0.35rem 0 0.5rem;
+}
+
+.money-strip-legend-details {
+  margin: 0.45rem 0 0;
+  max-width: 40rem;
+}
+
+.money-strip-legend-sum {
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  list-style: none;
+}
+
+.money-strip-legend-sum::-webkit-details-marker {
+  display: none;
+}
+
+.money-strip-legend {
+  margin: 0.35rem 0 0;
+  max-width: 40rem;
+}
+
+.front-bid-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 0.65rem;
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+  font-family: var(--font-ui);
+}
+
+.front-bid-label {
+  flex: 1 1 12rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.front-bid-bar input[type="text"] {
+  max-width: 5.5rem;
+  flex: 0 0 auto;
+}
+
+.front-bid-help {
+  flex: 1 1 100%;
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+}
+
+.front-bid-help summary {
+  cursor: pointer;
+  color: var(--muted);
+  list-style: none;
+}
+
+.front-bid-help summary::-webkit-details-marker {
+  display: none;
+}
+
+.front-bid-help[open] summary {
+  color: var(--text);
+}
+
+.front-bid-help .meta {
+  margin: 0.35rem 0 0;
+}
+
+@media (max-width: 720px) {
+  .press-secondary {
+    grid-template-columns: 1fr;
+  }
+}
+

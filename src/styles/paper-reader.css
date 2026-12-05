@@ -1,0 +1,109 @@
+﻿/* Reader / incomplete rail — peeled from paper-interior.css */
+.library-list .card-grid {
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 0;
+}
+
+.library-reader {
+  position: sticky;
+  top: 0.5rem;
+  border: none;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  padding: 0 0 0.85rem 1.1rem;
+  background: transparent;
+  min-height: 14rem;
+  max-height: calc(100vh - 6.5rem);
+  overflow: auto;
+}
+
+.lab-banner {
+  margin: 0 0 0.55rem !important;
+  color: var(--gold) !important;
+}
+
+.reader-empty {
+  display: grid;
+  place-items: center;
+  min-height: 10rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.reader-empty p {
+  margin: 0;
+}
+
+.reader-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.reader-head .doc-title {
+  margin: 0;
+  flex: 1 1 12rem;
+}
+
+.reader-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.reader-actions button,
+.reader-actions .link-btn {
+  padding: 0.35rem 0.55rem;
+  font-size: 0.8rem;
+}
+
+.reader-meta {
+  margin: 0 0 0.45rem !important;
+}
+
+.reader-more {
+  margin-bottom: 0.55rem;
+}
+
+.incomplete-rail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.65rem;
+  margin: 0 0 0.75rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid rgba(212, 168, 75, 0.45);
+  border-radius: var(--radius);
+  background: rgba(212, 168, 75, 0.08);
+}
+
+.incomplete-rail-copy {
+  flex: 1 1 14rem;
+  margin: 0 !important;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.incomplete-rail-actions {
+  margin: 0 !important;
+  gap: 0.35rem;
+}
+
+.incomplete-rail-warn {
+  flex: 1 1 100%;
+  margin: 0 !important;
+  font-size: 0.78rem;
+}
+
+.incomplete-rail strong {
+  color: var(--warn);
+}
+
+.tab-dot.warn {
+  background: var(--warn);
+}
+

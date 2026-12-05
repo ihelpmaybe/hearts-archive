@@ -1,0 +1,104 @@
+/* A1 banner */
+.broadsheet {
+  width: 100%;
+}
+
+.a1-banner {
+  display: block;
+  width: 100%;
+  text-align: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0.35rem 1rem 0.65rem;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.a1-banner:hover .a1-hed {
+  text-decoration: underline;
+  text-underline-offset: 0.08em;
+}
+
+.a1-hed {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 3.6vw, 2.45rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  margin: 0 auto 0.4rem;
+  max-width: 28rem;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.a1-dek {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  overflow: hidden;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-style: italic;
+  line-height: 1.35;
+  max-width: 26rem;
+  margin: 0 auto;
+  color: var(--muted);
+  text-align: center;
+}
+
+.a1-unpublished {
+  padding: 0.45rem 1rem 0.85rem;
+  border-bottom: 0;
+  text-align: center;
+}
+
+.a1-unpublished .a1-hed {
+  font-size: clamp(1.55rem, 4vw, 2.35rem);
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.a1-unpublished .a1-dek {
+  margin-top: 0.25rem;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.a1-byline {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0.15rem auto 0.65rem;
+  text-align: center;
+}
+
+.a1-cut {
+  display: block;
+  width: 100%;
+  margin: 0.35rem 0 0.55rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: center;
+}
+
+.a1-cut-pic {
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+

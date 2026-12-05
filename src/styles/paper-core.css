@@ -1,0 +1,142 @@
+/* Paper core */
+﻿/* from styles.css L1490-2696 */
+.a1-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  gap: 0 1.05rem;
+  align-items: start;
+  margin-top: 0.1rem;
+}
+
+.a1-grid--secondary {
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+}
+
+.slot-kicker {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 0.25rem;
+}
+
+.section-pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.35rem;
+  margin: 0 0 0.55rem;
+  padding: 0.1rem 0 0.4rem;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.section-pages-kicker {
+  margin-right: 0.15rem;
+}
+
+.section-page-link {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  text-decoration: none;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.05rem 0.12rem;
+  cursor: pointer;
+}
+
+.section-page-link:hover {
+  color: var(--text);
+}
+
+.section-page-link.is-active {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+  font-weight: 600;
+}
+
+.section-band {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.section-band--a {
+  margin-top: 0;
+  border-top: 0;
+  padding-top: 0;
+}
+
+.section-band-note {
+  font-family: var(--font-ui);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  text-transform: none;
+  font-size: 0.72rem;
+}
+
+.section-band-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.35rem 0.85rem;
+}
+
+.section-lead {
+  margin: 0 0 0.75rem;
+}
+
+.section-lead .a1-banner {
+  text-align: left;
+}
+
+.section-lead-kicker {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.section-lead + .section-band-grid {
+  margin-top: 0.25rem;
+}
+
+.section-card {
+  border: 1px solid var(--line-soft);
+  padding: 0.45rem 0.55rem 0.55rem !important;
+  min-height: 0;
+}
+
+.a1-col {
+  border-left: 1px solid var(--line);
+  padding-left: 0.9rem;
+  min-width: 0;
+}
+
+.a1-col:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.a1-col-hed {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.3rem;
+  margin: 0 0 0.5rem;
+}
+

@@ -1,0 +1,65 @@
+/** Publish host bag — peeled from archivePublish. */
+import type { Hash } from "viem";
+import type { ArchiveEntry, FrontBidEntry } from "./archive";
+import type { ChunkProgress, PreparedPublish } from "./protocol";
+import type { IncompletePublish } from "./incomplete";
+import type { EditionView } from "./editions";
+export type PublishHost = {
+  readOnlyFace: boolean;
+  walletUiOff: boolean;
+  studioFace: boolean;
+  isConnected: boolean;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  walletClient: any;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  publicClient: any;
+  address?: `0x${string}`;
+  chainId?: number;
+  pictureText: string;
+  bodyText: string;
+  title: string;
+  tagsRaw: string;
+  summary: string;
+  lang: string;
+  license: string;
+  replaces: string;
+  telegram: string;
+  twitter: string;
+  tipWallet: string;
+  bidForDay: string;
+  publishSource: File | null;
+  prepared: PreparedPublish | null;
+  costWei: bigint | null;
+  plsBalance?: { value: bigint };
+  incomplete: IncompletePublish | null;
+  chunks: ChunkProgress[];
+  entries: ArchiveEntry[];
+  setWriteMode: (m: "compose" | "preview") => void;
+  setPubError: (s: string | null) => void;
+  setTitle: (s: string) => void;
+  setBodyText: (s: string) => void;
+  setPictureText: (s: string) => void;
+  setTagsRaw: (s: string) => void;
+  setSummary: (s: string) => void;
+  setLang: (s: string) => void;
+  setLicense: (s: string) => void;
+  setReplaces: (s: string) => void;
+  setTelegram: (s: string) => void;
+  setTwitter: (s: string) => void;
+  setTipWallet: (s: string) => void;
+  setChunks: (v: ChunkProgress[] | ((prev: ChunkProgress[]) => ChunkProgress[])) => void;
+  setPublishing: (v: boolean) => void;
+  setBidForDay: (d: string) => void;
+  setFronts: (fn: (prev: FrontBidEntry[]) => FrontBidEntry[]) => void;
+  setEntries: (fn: (prev: ArchiveEntry[]) => ArchiveEntry[]) => void;
+  setLastManifest: (h: Hash | null) => void;
+  setEditionDay: (d: EditionView) => void;
+  setTab: (t: "library" | "post") => void;
+  setCiteMsg: (s: string | null) => void;
+  setIncomplete: (row: IncompletePublish | null) => void;
+  closeReader: () => void;
+  refreshRecentLocal: () => void | Promise<void>;
+  load: (manifestHash: Hash, opts?: { goRead?: boolean }) => Promise<boolean>;
+  refreshLibrary: (opts?: { mode?: "manual" | "publish" }) => Promise<void>;
+};
+

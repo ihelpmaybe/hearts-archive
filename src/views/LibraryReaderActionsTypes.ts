@@ -1,0 +1,43 @@
+import type { Hash } from "viem";
+import type { FrontBidEntry } from "../archive";
+import type { hasLiked } from "../archive";
+
+export type LibraryReaderActionsProps = {
+  doc: {
+    manifestHash: Hash | string;
+    from?: string;
+    tipWallet?: string;
+  };
+  address?: string;
+  walletUiOff: boolean;
+  readOnlyFace: boolean;
+  isConnected: boolean;
+  wrongChain: boolean;
+  walletClient: unknown;
+  publicClient: unknown;
+  liking: boolean;
+  likes: Parameters<typeof hasLiked>[0];
+  likeCounts: Map<string, number>;
+  likeDoc: () => void | Promise<void>;
+  likeError: string | null;
+  tipAmount: string;
+  tipTokenId: string;
+  tipError: string | null;
+  tipping: boolean;
+  recentTips: string[];
+  setTipAmount: (v: string) => void;
+  setTipTokenId: (v: string) => void;
+  setTipCustom: (v: string) => void;
+  tipAuthor: () => void | Promise<void>;
+  bidForDay: string;
+  frontAmount: string;
+  fronting: boolean;
+  frontWinner: FrontBidEntry | null;
+  frontError: string | null;
+  minOpenDay: string;
+  maxOpenDay: string;
+  setBidForDay: (d: string) => void;
+  setEditionDay: (d: string) => void;
+  setFrontAmount: (v: string) => void;
+  buyFrontPage: () => void | Promise<void>;
+};

@@ -1,0 +1,50 @@
+/* Library foot / FAQ */
+.library-foot {
+  display: grid;
+  grid-template-columns: minmax(9rem, 14rem) minmax(0, 1fr);
+  gap: 1rem 1.25rem;
+  align-items: end;
+  margin-top: 1.25rem;
+  padding-top: 0.35rem;
+}
+
+.library-foot--faq-only {
+  grid-template-columns: 1fr;
+}
+
+.library-foot .mascot-mark {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  justify-self: center;
+}
+
+.library-foot .mascot-mark-pic {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(42vh, 18rem);
+  margin: 0;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.library-foot .faq-panel {
+  margin: 0;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .library-foot {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .library-foot .mascot-mark {
+    max-width: 11rem;
+  }
+
+  .library-foot .faq-panel {
+    width: 100%;
+  }
+}
