@@ -117,9 +117,9 @@ export function AppRailActions(p: AppRailActionsProps) {
       {p.galleryFace && (
         <span
           className="meta rail-lab rail-act rail-act--desk"
-          title="Showcase peek — tip via QR; Press/Studio ZIP to publish or spend"
+          title="Read + tip here; Press or Studio ZIP to publish or spend"
         >
-          Gallery · showcase
+          Gallery · read + tip
         </span>
       )}
       {p.studioFace && (
