@@ -1,15 +1,19 @@
 # Heart’s Archive — one pager
 
-On-chain broadsheet for PulseChain. Write text to `0x…feed`, chunks to `0x0`. Highest PLS front-bid owns A1. Experimental desk tool — not production infra.
+On-chain broadsheet for PulseChain. Write text to `0x…feed`, chunks to `0x0`. Highest PLS front-bid owns A1. Experimental — **not financial advice**.
 
 ## Faces (one repo)
 
-| Face | Command | Wallet | Publish |
+| Face | What | Wallet | Command / ship |
 |---|---|---|---|
-| **Desk** | `npm run dev` | off | local shelf |
-| **Press** | `npm run build` / `dev:press` | on | chain → `…feed` |
+| **Gallery** | Read + tip QR. Pages peek + PWA / Capacitor | Demo chip only (cannot spend) | `dev:gallery` · `build:pages` · live Pages |
+| **Press** | Publish / like / tip / A1 | Injected (MetaMask / Rabby) | `dev:press` · Press ZIP `START.cmd` / `START.sh` |
+| **Studio** | Same money path on desktop | **Trezor Connect + Bridge** | `dev:studio` · Studio ZIP |
+| **Desk** | Local sandbox | Off (DEV ONLY) | `npm run dev` |
 
-Override: `VITE_ARCHIVE_FACE=desk|press`. Do **not** split into a second GitHub.
+Override: `VITE_ARCHIVE_FACE=gallery|press|studio|desk`. Do **not** split into a second GitHub.
+
+GitHub Pages is a **showcase**, not a wallet front end. Spend / publish only from Press or Studio locally.
 
 ## Use it (Press)
 
@@ -32,6 +36,14 @@ Lab fake posts stay off unless `?lab=1`, Lab seed checkbox, or `VITE_LAB_SEED=1`
 | Write mime | text only |
 | Discovery | Sync since last visit, capped at 60d / 2× schedule (one tip stream; stop on known / age) |
 | Share | `#/369/0x…` (hash ≠ browse; Front page clears it) |
+
+## Known bounds (accepted)
+
+These are product limits, not missing buttons:
+
+- **`0x…feed` spam** — anyone can write junk to the inbox; soft mute + Sync caps keep the face usable.
+- **Sync / Find paging** — lookback and page caps truncate deep history on purpose ([#20](https://github.com/ihelpmaybe/hearts-archive/issues/20)).
+- **Multi-chunk orphans** — incomplete chunk sets do not render as full stories until all parts land.
 
 ## Wire (short)
 
