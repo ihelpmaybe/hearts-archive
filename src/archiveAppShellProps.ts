@@ -1,4 +1,4 @@
-/** ArchiveShell rail / mobile / uiValue assembly — peeled from App. */
+/** ArchiveShell rail / mobile / uiValue assembly */
 import type { Hash } from "viem";
 import type { ArchiveShellProps } from "./ArchiveShell";
 import { buildArchiveAppUiValue } from "./archiveAppShellUi";

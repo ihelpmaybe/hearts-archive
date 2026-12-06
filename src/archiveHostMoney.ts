@@ -1,4 +1,4 @@
-/** MoneyHost bag — peeled from archiveHostBags. */
+/** MoneyHost bag */
 import type * as money from "./archiveMoney";
 import type { useArchiveComposeState } from "./useArchiveComposeState";
 import type { useArchiveMoneyUiState } from "./useArchiveMoneyUiState";

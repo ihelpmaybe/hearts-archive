@@ -1,4 +1,4 @@
-/* Mobile rail + search sheet — peeled from shell-mobile.css */
+/* Mobile rail + search sheet */
 @media (max-width: 720px) {
   :root {
     --mobile-tabbar-h: 3.55rem;

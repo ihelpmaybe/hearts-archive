@@ -1,4 +1,4 @@
-/** Printed edition day for a front bid — peeled from archive.ts */
+/** Printed edition day for a front bid ts */
 import type { FrontBidEntry } from "./archiveTypes";
 
 /** Which masthead day this bid claims. */

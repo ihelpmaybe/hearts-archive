@@ -1,4 +1,4 @@
-/** Studio gate + ArchiveShell mount — peeled from App. */
+/** Studio gate + ArchiveShell mount */
 import {
   ArchiveShell,
   type ArchiveShellProps,

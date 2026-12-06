@@ -1,4 +1,4 @@
-/** Tip controls + QR — peeled from LibraryReaderActions. */
+/** Tip controls + QR */
 import { TipQr } from "../TipQr";
 import {
   CUSTOM_TIP_ID,

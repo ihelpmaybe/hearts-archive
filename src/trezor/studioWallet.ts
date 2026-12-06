@@ -1,5 +1,4 @@
-/**
- * Minimal WalletClient-shaped sender for Studio — signs via Trezor, not injected.
+/** * Minimal WalletClient-shaped sender for Studio — signs via Trezor, not injected.
  */
 import {
   encodeFunctionData,

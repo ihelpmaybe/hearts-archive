@@ -1,4 +1,4 @@
-/** LoadHost bag — peeled from archiveHostBags. */
+/** LoadHost bag */
 import type * as loadApi from "./archiveLoad";
 import type { useArchiveMoneyUiState } from "./useArchiveMoneyUiState";
 import type { useArchiveSearchState } from "./useArchiveSearchState";

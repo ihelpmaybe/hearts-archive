@@ -1,5 +1,4 @@
-/**
- * Sign + broadcast a PulseChain tx with Trezor Connect (real device path).
+/** * Sign + broadcast a PulseChain tx with Trezor Connect (real device path).
  */
 import {
   createPublicClient,

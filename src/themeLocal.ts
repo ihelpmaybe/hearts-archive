@@ -1,4 +1,4 @@
-/** Local theme packs + ids — peeled from theme.ts */
+/** Local theme packs + ids ts */
 import type { ThemePack } from "./themeTypes";
 
 const LOCAL_THEMES_KEY = "hearts-archive-themes-local-v1";

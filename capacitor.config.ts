@@ -1,7 +1,6 @@
 import type { CapacitorConfig } from "@capacitor/cli";
 
-/**
- * Native shells wrap the Gallery (read-only) Vite build.
+/** * Native shells wrap the Gallery (read-only) Vite build.
  * Scaffold on Windows OK; signed iOS IPA still needs Mac + Xcode.
  */
 const config: CapacitorConfig = {

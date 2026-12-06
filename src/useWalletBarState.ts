@@ -1,4 +1,4 @@
-/** WalletBar open/rpc/copied + connector filter — peeled from WalletBar. */
+/** WalletBar open/rpc/copied + connector filter */
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   useAccount,

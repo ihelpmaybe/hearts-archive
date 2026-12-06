@@ -14,8 +14,7 @@ function queryLab(): "on" | "off" | null {
   }
 }
 
-/**
- * Lab is on when:
+/** * Lab is on when:
  * - `VITE_LAB_SEED=1`, or
  * - `?lab=1` (sticky in localStorage), or
  * - checkbox turned on (Desk / explicit setLabMode)

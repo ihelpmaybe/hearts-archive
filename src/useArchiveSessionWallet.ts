@@ -1,4 +1,4 @@
-/** Studio vs injected wallet session — peeled from App. */
+/** Studio vs injected wallet session */
 import { useMemo, useState } from "react";
 import {
   useAccount,

@@ -1,4 +1,4 @@
-﻿/* Post compose / side meta — peeled from paper-interior.css */
+/* Post compose / side meta */
 .post-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.7fr);

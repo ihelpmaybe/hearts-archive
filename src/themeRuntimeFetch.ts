@@ -1,4 +1,4 @@
-/** Theme fetch / list / resolve — peeled from themeRuntime. */
+/** Theme fetch / list / resolve */
 import { publicUrl } from "./publicUrl";
 import type { ThemePack, ThemeIndex } from "./themeTypes";
 import { getLocalTheme, listLocalThemes } from "./themeLocal";

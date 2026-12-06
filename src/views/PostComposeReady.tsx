@@ -1,4 +1,4 @@
-/** Ready card — peeled from PostComposeSide. */
+/** Ready card */
 import { isOpenPrintedDay } from "../editions";
 import { MAX_PUBLISH_BYTES } from "../protocol";
 import type { PostComposeFormProps } from "./PostComposeForm";

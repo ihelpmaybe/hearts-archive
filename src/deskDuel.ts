@@ -73,8 +73,7 @@ export function duelBid(
   };
 }
 
-/**
- * Same Press rules: forDay-scoped bids → layoutEdition A1–A3.
+/** * Same Press rules: forDay-scoped bids → layoutEdition A1–A3.
  * Returns R1 + R2 front sets and status lines (Desk face only).
  */
 export function buildDuelRounds(

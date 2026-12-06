@@ -1,4 +1,4 @@
-/** Name + type sections — peeled from ThemeStudio. */
+/** Name + type sections */
 import type { Dispatch, SetStateAction } from "react";
 import { FONT_PRESETS, type ThemePack } from "./theme";
 

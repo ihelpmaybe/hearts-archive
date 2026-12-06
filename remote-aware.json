@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "hearts-archive",
+  "name": "Heart's Archive",
+  "visit_slug": "hearts",
+  "public": true,
+  "repo": "https://github.com/ihelpmaybe/hearts-archive",
+  "faces": [
+    { "role": "gallery", "url": "https://ihelpmaybe.github.io/hearts-archive/" }
+  ],
+  "health_url": null,
+  "dependabot": false,
+  "package_dirs": ["/", "mcp-themes"],
+  "footer": true,
+  "analytics": true,
+  "sealed": false,
+  "notes": "GitHub Pages is Gallery peek only (read + tip QR). Wallet publish/spend is local Press or Studio ZIP — not an always-on shared server. Proprietary LICENSE. Dep bumps: Renovate (non-majors); Dependabot.yml removed."
+}

@@ -1,4 +1,4 @@
-/** Stuck-publish IncompleteRail for Post — peeled from PostPage. */
+/** Stuck-publish IncompleteRail for Post */
 import type { Dispatch, SetStateAction } from "react";
 import { IncompleteRail } from "../IncompleteRail";
 import { clearIncomplete } from "../incomplete";

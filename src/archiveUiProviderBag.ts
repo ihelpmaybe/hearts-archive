@@ -1,6 +1,6 @@
 import type { ArchiveUi } from "./archiveUi";
 
-/** Merges peeled field groups into the ArchiveUi provider bag. */
+/** Merges field groups into the ArchiveUi provider bag. */
 export function archiveUiProviderBag(groups: {
   edition: ArchiveUi;
   faces: ArchiveUi;

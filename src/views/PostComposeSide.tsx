@@ -1,4 +1,4 @@
-﻿/** Ready / Details / live strip — peeled from PostComposeForm. */
+/** Ready / Details / live strip */
 import type { PostComposeFormProps } from "./PostComposeForm";
 import { PostComposeReady } from "./PostComposeReady";
 import { PostComposeDetails } from "./PostComposeDetails";

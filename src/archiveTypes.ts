@@ -1,4 +1,4 @@
-/** Archive library / engagement row types — peeled from archive.ts */
+/** Archive library / engagement row types ts */
 import type { Hash } from "viem";
 import type { DocType } from "./protocol";
 

@@ -1,4 +1,4 @@
-/** LibraryReader wiring from ArchiveUi — peeled from LibraryPage. */
+/** LibraryReader wiring from ArchiveUi */
 import { useArchiveUi } from "../archiveUi";
 import { isLocalPreviewDoc } from "../uiBits";
 import { LibraryReader } from "./LibraryReader";

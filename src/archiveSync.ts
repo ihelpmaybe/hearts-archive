@@ -1,4 +1,4 @@
-/** Sync / local library / open-by-hash — peeled from archiveLoad. */
+/** Sync / local library / open-by-hash */
 import type { Hash } from "viem";
 import {
   dedupeBySha256,

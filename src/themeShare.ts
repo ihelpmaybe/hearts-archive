@@ -1,4 +1,4 @@
-/** Theme download + GitHub submit URL — peeled from theme.ts */
+/** Theme download + GitHub submit URL ts */
 import type { ThemePack } from "./themeTypes";
 
 /** GitHub issue for community theme drops (same pack JSON). */

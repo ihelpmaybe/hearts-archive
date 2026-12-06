@@ -1,5 +1,4 @@
-/**
- * Share story URL — Capacitor Share when native, else Web Share / clipboard.
+/** * Share story URL — Capacitor Share when native, else Web Share / clipboard.
  */
 export async function shareStoryLink(opts: {
   url: string;

@@ -1,4 +1,4 @@
-/** Tab / edition / lab / mobile tools chrome — peeled from App. */
+/** Tab / edition / lab / mobile tools chrome */
 import { useEffect, useState } from "react";
 import {
   shiftUtcDay,

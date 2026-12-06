@@ -1,4 +1,4 @@
-/* Mobile bottom tab bar — peeled from shell-mobile.css */
+/* Mobile bottom tab bar */
 @media (max-width: 720px) {
   .mobile-tabbar {
     display: grid;

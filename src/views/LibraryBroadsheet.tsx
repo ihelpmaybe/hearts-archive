@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import type { Hash } from "viem";
 import { type PressLayout, type PressSlot } from "../frontPage";
 import { getCachedDoc } from "../cache";

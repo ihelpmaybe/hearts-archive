@@ -1,4 +1,4 @@
-/** Blockscout v2 page helpers — peeled from archiveExplorer. */
+/** Blockscout v2 page helpers */
 
 export type V2Tx = {
   hash: string;

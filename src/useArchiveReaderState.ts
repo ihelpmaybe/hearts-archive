@@ -1,4 +1,4 @@
-/** Reader / library browse surface state — peeled from App. */
+/** Reader / library browse surface state */
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Hash } from "viem";
 import type { ArchiveEntry } from "./archive";

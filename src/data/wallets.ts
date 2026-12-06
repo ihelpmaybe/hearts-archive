@@ -1,5 +1,4 @@
-/**
- * Donation destinations — keep in lockstep with vault
+/** * Donation destinations — keep in lockstep with vault
  * `memory/crypto/donation-addresses.json` (project-tip-jar).
  */
 

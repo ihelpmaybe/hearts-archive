@@ -1,4 +1,4 @@
-/** Rail write/sync/wallet chrome — peeled from AppRail. */
+/** Rail write/sync/wallet chrome */
 import { WalletBar } from "./WalletBar";
 import { DemoWalletBar } from "./DemoWalletBar";
 import { TrezorBar } from "./TrezorBar";

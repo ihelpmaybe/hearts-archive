@@ -1,4 +1,4 @@
-﻿import { TypeCutPicture } from "../TypeCutPicture";
+import { TypeCutPicture } from "../TypeCutPicture";
 import { normalizeTypeCut } from "../typeCut";
 import { copyAsciiArtPrompt } from "../asciiArtPrompt";
 import { PostComposeSide } from "./PostComposeSide";

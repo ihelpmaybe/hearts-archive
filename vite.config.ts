@@ -2,15 +2,20 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 
 // GitHub Pages project site: https://<user>.github.io/hearts-archive/
+// CLI `--base` wins for asset URLs; VITE_BASE is the env fallback for local scripts.
 const pagesBase = process.env.VITE_BASE || "/";
-const isPages = pagesBase !== "/" && pagesBase !== "./";
 
 const pressDesc =
-  "Heart’s Archive — on-chain newspaper for PulseChain. Local Press for wallets; text stories and PLS A1 bids at 0x…feed.";
+  "Heart’s Archive — on-chain newspaper for PulseChain. Local Press for wallets; text stories and PLS A1 bids at 0x…feed. Not financial advice.";
 const pagesDesc =
-  "Heart’s Archive — on-chain newspaper for PulseChain. Gallery peek (read + tip QR). Prefer Press/Studio ZIPs to publish or spend.";
+  "Heart’s Archive — on-chain newspaper for PulseChain. Gallery peek (read + tip QR). Prefer Press/Studio ZIPs to publish or spend. Not financial advice.";
 
-export default defineConfig({
+export default defineConfig(({ mode }) => {
+  const isPages =
+    mode === "gallery" ||
+    (pagesBase !== "/" && pagesBase !== "./");
+
+  return {
   base: pagesBase,
   plugins: [
     react(),
@@ -70,4 +75,5 @@ export default defineConfig({
       },
     },
   },
+};
 });

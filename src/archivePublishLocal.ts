@@ -1,4 +1,4 @@
-/** Local / desk test publish — peeled from archivePublish. */
+/** Local / desk test publish */
 import type { Hash } from "viem";
 import { packArticle } from "./articleFormat";
 import { LAB_FROM } from "./uiBits";

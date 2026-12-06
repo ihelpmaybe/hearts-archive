@@ -1,4 +1,4 @@
-/** Rail + mobileTab bags for ArchiveShell — peeled from archiveAppShellProps. */
+/** Rail + mobileTab bags for ArchiveShell */
 import type { Hash } from "viem";
 import type { ArchiveShellProps } from "./ArchiveShell";
 import type { useArchiveComposeState } from "./useArchiveComposeState";

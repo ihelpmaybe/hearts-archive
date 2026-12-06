@@ -1,4 +1,4 @@
-﻿import type { Hash } from "viem";
+import type { Hash } from "viem";
 import { type PressLayout, type PressSlot } from "../frontPage";
 import { LibrarySectionALead } from "./LibrarySectionALead";
 import { LibrarySectionASecondary } from "./LibrarySectionASecondary";
@@ -16,7 +16,7 @@ export type LibrarySectionAProps = {
   load: (hash: Hash | string) => void | Promise<void>;
 };
 
-/** A1–A3 front face — peeled from LibraryBroadsheet. */
+/** A1–A3 front face */
 export function LibrarySectionA({
   hasSectionA,
   editionOpen,

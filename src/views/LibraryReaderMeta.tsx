@@ -1,4 +1,4 @@
-/** Reader byline / contact / live strip — peeled from LibraryReader. */
+/** Reader byline / contact / live strip */
 import type { Hash } from "viem";
 import type { FrontBidEntry } from "../archive";
 import { displayHandle, telegramUrl, twitterUrl } from "../authorContact";

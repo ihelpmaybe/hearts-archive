@@ -1,5 +1,4 @@
-/**
- * One repo, several faces — not several GitHubs.
+/** * One repo, several faces — not several GitHubs.
  *
  * Desk    = develop / local publish / no wallet chrome
  * Press   = injected wallet (MetaMask / Rabby)

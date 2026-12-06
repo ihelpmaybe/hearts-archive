@@ -1,4 +1,4 @@
-/** Escape / outside-click dismiss for wallet menus — peeled from WalletBar. */
+/** Escape / outside-click dismiss for wallet menus */
 import { useEffect, type RefObject } from "react";
 
 export function useWalletBarDismiss(

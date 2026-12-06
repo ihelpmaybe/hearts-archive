@@ -1,4 +1,4 @@
-/** Connect / overflow menus — peeled from WalletBar. */
+/** Connect / overflow menus */
 import type { Connector } from "wagmi";
 import { pulsechain } from "wagmi/chains";
 import { SCAN_ADDRESS } from "./protocol";

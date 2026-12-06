@@ -1,4 +1,4 @@
-﻿/* Reader / incomplete rail — peeled from paper-interior.css */
+/* Reader / incomplete rail */
 .library-list .card-grid {
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
   gap: 0;

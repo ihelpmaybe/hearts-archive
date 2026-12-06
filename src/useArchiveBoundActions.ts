@@ -1,4 +1,4 @@
-/** Publish + money action binders — peeled from App. */
+/** Publish + money action binders */
 import * as money from "./archiveMoney";
 import * as pubApi from "./archivePublish";
 

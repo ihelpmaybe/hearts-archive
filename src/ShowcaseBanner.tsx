@@ -3,8 +3,7 @@ import { isGalleryFace } from "./archiveFace";
 const RELEASES =
   "https://github.com/ihelpmaybe/hearts-archive/releases/latest";
 
-/**
- * Pages / Gallery peek — same posture as HEXmob showcase:
+/** * Pages / Gallery peek — same posture as HEXmob showcase:
  * look here; spend only from Press/Studio ZIP on your machine.
  */
 export function ShowcaseBanner() {

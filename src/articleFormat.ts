@@ -1,5 +1,4 @@
-/**
- * One on-chain text blob, two faces: optional type-cut picture + prose body.
+/** * One on-chain text blob, two faces: optional type-cut picture + prose body.
  * Legacy posts (no markers) = all body.
  */
 

@@ -8,8 +8,7 @@ type BeforeInstallPromptEvent = Event & {
 
 const DISMISS_KEY = "hearts-archive-a2hs-dismiss";
 
-/**
- * Gallery / Pages: nudge Add to Home Screen (PWA).
+/** * Gallery / Pages: nudge Add to Home Screen (PWA).
  * Capacitor shells hide this (already an “app”).
  */
 export function InstallBanner() {

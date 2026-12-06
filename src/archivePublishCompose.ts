@@ -1,4 +1,4 @@
-/** Compose preview / reset — peeled from archivePublish. */
+/** Compose preview / reset */
 import { packArticle } from "./articleFormat";
 import { clearDraft } from "./drafts";
 import type { PublishHost } from "./archivePublishHost";
