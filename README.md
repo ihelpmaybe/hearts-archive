@@ -132,12 +132,15 @@ Wire: [`PROTOCOL.md`](./PROTOCOL.md) · Patches: [`CONTRIBUTING.md`](./CONTRIBUT
 **Latest:** [v0.8.1](https://github.com/ihelpmaybe/hearts-archive/releases/tag/v0.8.1) — Gallery · Press · Studio · tip QR.  
 **Not open source** — see [`LICENSE`](./LICENSE). Experimental; mainnet ink is forever.
 
-### Remaining (todo)
+### Leftovers (honest)
 
-| # | Todo | Issue |
-|---|---|---|
-| 1 | **Live money path** — Press (Chrome + Pulse wallet) · Studio (Bridge + Trezor) · phone tip QR scan | [#17](https://github.com/ihelpmaybe/hearts-archive/issues/17) |
-| 2 | **Android APK / device** — Capacitor `android/` needs SDK / Studio (or CI) | [#18](https://github.com/ihelpmaybe/hearts-archive/issues/18) |
-| 3 | **Protocol limits (known)** — `0x…feed` spam · Sync/Find paging · multi-chunk orphans | [#20](https://github.com/ihelpmaybe/hearts-archive/issues/20) |
+| Item | Status |
+|---|---|
+| **Real phone cold-check** | Viewport matrix done; USB/ADB pass when a phone is free |
+| **Android signed APK** | Capacitor tree present; needs Android SDK / device when you care ([#18](https://github.com/ihelpmaybe/hearts-archive/issues/18)) |
+| **Operator mainnet smoke** | Press / Studio wiring ships; try live when *you* want — not a homework gate ([#17](https://github.com/ihelpmaybe/hearts-archive/issues/17)) |
+| **Protocol bounds** | Feed spam · Sync paging · multi-chunk orphans — documented in [`PROTOCOL.md`](./PROTOCOL.md) ([#20](https://github.com/ihelpmaybe/hearts-archive/issues/20)) |
 
-Non-goals for now: App Store submit, WalletConnect-in-Press, ERC-20 tip QRs, Electron.
+**License:** proprietary / `UNLICENSED` on purpose (not MIT).
+
+Non-goals: App Store submit, WalletConnect-in-Press, ERC-20 tip QRs, Electron.
