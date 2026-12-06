@@ -1,5 +1,8 @@
 /** Bottom app tabs — state from parent (App owns routing). */
 
+const PRESS_ZIP =
+  "https://github.com/ihelpmaybe/hearts-archive/releases/latest";
+
 type Tab = "library" | "post";
 
 export function AppMobileTabbar(props: {
@@ -76,7 +79,7 @@ export function AppMobileTabbar(props: {
         aria-current={tab === "post" ? "page" : undefined}
         aria-label={
           galleryFace
-            ? "Write unavailable in Gallery"
+            ? "Download Press ZIP to publish"
             : incomplete
               ? "Write, publish paused"
               : "Write"
@@ -85,8 +88,9 @@ export function AppMobileTabbar(props: {
           setMobileToolsOpen(false);
           if (galleryFace) {
             setCiteMsg(
-              "Gallery is read-only — open Press or Studio to publish",
+              "Peek is read-only — Press ZIP opens to publish on your PC",
             );
+            window.open(PRESS_ZIP, "_blank", "noopener,noreferrer");
             return;
           }
           setWriteMode("compose");
@@ -97,7 +101,7 @@ export function AppMobileTabbar(props: {
           ✎
         </span>
         <span className="mobile-tab-label">
-          Write
+          {galleryFace ? "Press" : "Write"}
           {incomplete && !galleryFace ? (
             <span className="tab-dot warn" aria-hidden />
           ) : null}

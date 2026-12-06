@@ -11,15 +11,14 @@ export function ShowcaseBanner() {
 
   return (
     <div className="showcase-banner" role="status">
-      <strong>Showcase peek</strong>
-      {" — "}
-      read + tip QR here. Do not treat GitHub Pages as a wallet front end.
+      <strong>Read + tip here.</strong>
       {" "}
+      Publish / like / bid only from the{" "}
       <a href={RELEASES} target="_blank" rel="noreferrer">
-        Download Press / Studio ZIP
+        Press or Studio ZIP
       </a>
-      {" → "}
-      <code>START.cmd</code> / <code>START.sh</code> on your PC to publish, like, or bid.
+      {" "}
+      (<code>START.cmd</code> / <code>START.sh</code> on your PC).
     </div>
   );
 }

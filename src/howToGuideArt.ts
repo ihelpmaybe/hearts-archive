@@ -61,19 +61,18 @@ export const GUIDE_ASCII_MARK = `
 export function publishGuideBody(): string {
   return `NO STORY ON THIS PAPER YET — this is a local guide (not on-chain).
 
-HOW TO RUN (no questions)
+HOW TO RUN
 1) Download Press ZIP: https://github.com/ihelpmaybe/hearts-archive/releases/latest
 2) Unzip → START.cmd (Windows) or ./START.sh (Mac/Linux)
-3) Browser opens local Press — connect Pulse wallet
-• Demo peek only: https://ihelpmaybe.github.io/hearts-archive/ (not a locked install)
-• Desk (npm run dev) = DEV sandbox only — not for real wallets
+3) Browser opens local Press — connect a Pulse wallet
+• This GitHub Pages peek is read + tip QR only. Publish from the ZIP on your PC.
 
-HOW TO PUBLISH
-1) Write (phone: bottom tab).
+HOW TO PUBLISH (in Press)
+1) Write (phone: bottom Write tab).
 2) Title (max 72) · optional ASCII picture · body text.
 3) Optional: summary, tags, Telegram / X, tip wallet.
 4) Pick the Open edition day (tomorrow … up to +30 UTC days).
-5) Publish (Press + Pulse wallet) — on-chain; gas only on those txs (0 PLS value).
+5) Publish — on-chain; gas only on those txs (0 PLS value).
 
 AFTER YOU PUBLISH
 • Your story is in the library. It is NOT automatically A1.
