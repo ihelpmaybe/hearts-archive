@@ -65,8 +65,8 @@
     font-family: var(--font-ui);
     font-size: 0.62rem;
     letter-spacing: 0.04em;
-    color: var(--muted);
-    opacity: 0.45;
+    color: #c4b09a;
+    opacity: 0.85;
     pointer-events: none;
   }
 }
