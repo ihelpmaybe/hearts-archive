@@ -4,7 +4,7 @@ import type { ChunkProgress, PreparedPublish } from "./protocol";
 import type { IncompletePublish } from "./incomplete";
 import { loadIncomplete } from "./incomplete";
 
-/** Compose / publish UI state — peeled out of App. */
+/** Compose / publish UI state */
 export function useArchiveComposeState() {
   const [bodyText, setBodyText] = useState("");
   const [pictureText, setPictureText] = useState("");

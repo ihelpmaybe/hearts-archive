@@ -1,4 +1,4 @@
-/** Custom Pulse RPC editor — peeled from WalletBar. */
+/** Custom Pulse RPC editor */
 
 type Props = {
   rpcUrls: string[];

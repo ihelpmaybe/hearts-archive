@@ -1,4 +1,4 @@
-/** Manifest JSON builder + local gas estimate — peeled from protocolPublish. */
+/** Manifest JSON builder + local gas estimate */
 import { type Hash, formatEther } from "viem";
 import {
   APP_NAME,
@@ -66,8 +66,7 @@ export function buildManifest(opts: {
   };
 }
 
-/**
- * Free gas hint — zero RPC.
+/** * Free gas hint — zero RPC.
  * Intrinsic calldata gas: 21_000 + 16 gas/byte (non-zero dominated for our payloads).
  * Desk gas price default is a fixed Pulse-cheap guess (override via gasPriceWei).
  */

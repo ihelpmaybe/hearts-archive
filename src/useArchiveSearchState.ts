@@ -1,4 +1,4 @@
-/** Library search / filter chrome — peeled from App. */
+/** Library search / filter chrome */
 import { useState } from "react";
 import type { DatePreset, SearchScope, SearchSort } from "./search";
 

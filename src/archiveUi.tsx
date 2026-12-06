@@ -1,7 +1,6 @@
 import { createContext, useContext, type ReactNode } from "react";
 
-/**
- * Fat UI bag for view splits — App owns state; views only render.
+/** * Fat UI bag for view splits — App owns state; views only render.
  * Typed loosely so extracting JSX doesn’t require a 200-field interface
  * on day one; tighten fields as views stabilize.
  */

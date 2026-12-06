@@ -1,4 +1,4 @@
-/** Search filter controls — peeled from AppRailSearch. */
+/** Search filter controls */
 import type { DatePreset, SearchScope, SearchSort } from "./search";
 import type { AppRailSearchProps } from "./AppRailSearch";
 

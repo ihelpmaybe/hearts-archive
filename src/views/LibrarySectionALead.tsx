@@ -1,4 +1,4 @@
-/** A1 lead / unpublished — peeled from LibrarySectionA. */
+/** A1 lead / unpublished */
 import type { Hash } from "viem";
 import { TypeCutPicture } from "../TypeCutPicture";
 import { SoftHeld, shortAddr, formatPostedAt } from "../uiBits";

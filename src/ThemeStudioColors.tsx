@@ -1,4 +1,4 @@
-/** Color field groups for Make theme — peeled from ThemeStudio. */
+/** Color field groups for Make theme */
 import {
   THEME_COLOR_FIELDS,
   THEME_COLOR_GROUPS,

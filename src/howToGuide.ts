@@ -1,5 +1,4 @@
-/**
- * Local how-to when the Open paper has no real story yet.
+/** * Local how-to when the Open paper has no real story yet.
  * Lands as A1 and opens as a full article.
  */
 import type { Hash } from "viem";

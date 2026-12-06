@@ -1,4 +1,4 @@
-/** Read document + cite helpers — peeled from protocolPublish. */
+/** Read document + cite helpers */
 import { type Hash, type PublicClient } from "viem";
 import { SCAN_TX } from "./protocolConsts";
 import {

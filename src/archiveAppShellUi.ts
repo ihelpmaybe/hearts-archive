@@ -1,4 +1,4 @@
-/** uiValue half of shell props — peeled from archiveAppShellProps. */
+/** uiValue half of shell props */
 import { buildArchiveUiProviderBag } from "./archiveUiProviderBag";
 import { formatEditionShort } from "./editionNav";
 import type { ArchiveUi } from "./archiveUi";

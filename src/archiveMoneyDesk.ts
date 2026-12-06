@@ -1,4 +1,4 @@
-/** Backup + desk A1–A2 duel — peeled from archiveMoney. */
+/** Backup + desk A1–A2 duel */
 import {
   DUEL_A,
   DUEL_B,

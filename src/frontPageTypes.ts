@@ -1,4 +1,4 @@
-/** Press layout types — peeled from frontPage.ts */
+/** Press layout types ts */
 import type { FrontBidEntry } from "./archive";
 import type { SeriesCard } from "./series";
 
@@ -35,8 +35,7 @@ export type PressLayout = {
 };
 
 export type PressLayoutOpts = {
-  /**
-   * Open / unpublished paper: never invent an A1 from “first card”.
+  /** * Open / unpublished paper: never invent an A1 from “first card”.
    * No qualifying bid → lead stays empty. A2/A3 also require bids.
    */
   requireBidForLead?: boolean;

@@ -1,4 +1,4 @@
-/** Inside letter band (B+/C+) — peeled from LibraryBroadsheet. */
+/** Inside letter band (B+/C+) */
 import type { Hash } from "viem";
 import { TypeCutPicture } from "../TypeCutPicture";
 import { SoftHeld, shortAddr, formatPostedAt } from "../uiBits";

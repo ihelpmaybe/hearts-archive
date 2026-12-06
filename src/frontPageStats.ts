@@ -1,4 +1,4 @@
-/** Front bid stats / PLS format — peeled from frontPage.ts */
+/** Front bid stats / PLS format ts */
 import type { FrontBidEntry } from "./archive";
 import type { FrontBidStats } from "./frontPageTypes";
 

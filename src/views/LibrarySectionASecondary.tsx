@@ -1,4 +1,4 @@
-/** A2/A3 secondary grid — peeled from LibrarySectionA. */
+/** A2/A3 secondary grid */
 import type { Hash } from "viem";
 import { SoftHeld, shortAddr } from "../uiBits";
 import { formatPls, type PressSlot } from "../frontPage";

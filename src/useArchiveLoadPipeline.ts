@@ -1,4 +1,4 @@
-/** load / refresh / share wiring — peeled from App. */
+/** load / refresh / share wiring */
 import { useCallback, useEffect } from "react";
 import type { Hash } from "viem";
 import type { MutableRefObject } from "react";

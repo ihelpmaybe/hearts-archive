@@ -1,4 +1,4 @@
-/** Edition section letter nav — peeled from LibraryBroadsheet. */
+/** Edition section letter nav */
 
 type Props = {
   hasSectionA: boolean;

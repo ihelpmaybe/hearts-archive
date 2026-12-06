@@ -11,9 +11,12 @@
 </p>
 
 **On-chain newspaper for [PulseChain](https://pulsechain.com).**  
-Stories, likes, and A1 bids go to `0x…feed`. Highest PLS front-bid owns the lead.
+Stories, likes, and A1 bids go to `0x…feed`. Highest PLS front-bid owns the lead.  
+**Not financial advice.**
 
 > Experimental · text-only · Raven-compatible (`app`: `pulse-archive`) · **not open source**
+
+**Teach kit:** [`teach/COURSE.md`](./teach/COURSE.md) (slides · speech · Google Slides path).
 
 ### Share this
 
@@ -135,7 +138,6 @@ Wire: [`PROTOCOL.md`](./PROTOCOL.md) · Patches: [`CONTRIBUTING.md`](./CONTRIBUT
 |---|---|---|
 | 1 | **Live money path** — Press (Chrome + Pulse wallet) · Studio (Bridge + Trezor) · phone tip QR scan | [#17](https://github.com/ihelpmaybe/hearts-archive/issues/17) |
 | 2 | **Android APK / device** — Capacitor `android/` needs SDK / Studio (or CI) | [#18](https://github.com/ihelpmaybe/hearts-archive/issues/18) |
-| 3 | **Dependabot vulns** — triage money-path risk vs noise | [#19](https://github.com/ihelpmaybe/hearts-archive/issues/19) |
-| 4 | **Protocol limits (known)** — `0x…feed` spam · Sync/Find paging · multi-chunk orphans | [#20](https://github.com/ihelpmaybe/hearts-archive/issues/20) |
+| 3 | **Protocol limits (known)** — `0x…feed` spam · Sync/Find paging · multi-chunk orphans | [#20](https://github.com/ihelpmaybe/hearts-archive/issues/20) |
 
 Non-goals for now: App Store submit, WalletConnect-in-Press, ERC-20 tip QRs, Electron.

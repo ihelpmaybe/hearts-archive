@@ -1,20 +1,17 @@
-/** UTC day keys + sync lookback — peeled from editions.ts */
+/** UTC day keys + sync lookback ts */
 
-/**
- * Max days ahead you may schedule A1 / open publish (UTC).
+/** * Max days ahead you may schedule A1 / open publish (UTC).
  * Tx lands at **today’s** tip; too far ahead and Sync can’t see it when the paper day arrives.
  */
 export const OPEN_HORIZON_DAYS = 30;
 
-/**
- * Max days Sync will walk back (UTC).
+/** * Max days Sync will walk back (UTC).
  * Must be ≥ schedule horizon: post today for +30d, user returns day 59 → still inside 60d.
  * Daily users barely pay — known-tx streak stops at the tip.
  */
 export const SYNC_LOOKBACK_DAYS = OPEN_HORIZON_DAYS * 2;
 
-/**
- * How far back Sync should walk (unix sec).
+/** * How far back Sync should walk (unix sec).
  * Gone 29 days → ~29 days. Cold / ancient → SYNC_LOOKBACK_DAYS max.
  * Overlaps last Sync by 2 minutes so we don’t miss a race.
  */

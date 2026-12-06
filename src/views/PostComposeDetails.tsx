@@ -1,4 +1,4 @@
-/** Details + live strip — peeled from PostComposeSide. */
+/** Details + live strip */
 import { LANG_OPTIONS, LICENSE_OPTIONS, withCurrentOption } from "../metaOptions";
 import { SCAN_TX } from "../protocol";
 import type { PostComposeFormProps } from "./PostComposeForm";

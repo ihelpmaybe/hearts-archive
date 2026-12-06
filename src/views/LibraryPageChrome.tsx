@@ -1,4 +1,4 @@
-/** Incomplete / status / lab banners — peeled from LibraryPage. */
+/** Incomplete / status / lab banners */
 import type { Dispatch, SetStateAction } from "react";
 import { IncompleteRail } from "../IncompleteRail";
 import { clearIncomplete } from "../incomplete";

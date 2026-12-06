@@ -1,4 +1,4 @@
-/** Blockscout paged tx walk — peeled from archiveExplorer. */
+/** Blockscout paged tx walk */
 import type { Hex } from "viem";
 import { tryParseFrontBid, tryParseLike, tryParseManifest } from "./protocol";
 import {
@@ -18,13 +18,11 @@ export async function fetchAddressTxsPaged(
     knownHashes?: Set<string>;
     /** Pause between pages — kinder to explorer. */
     pageGapMs?: number;
-    /**
-     * Stop once we hit a tx older than this unix time (newest-first stream).
+    /** * Stop once we hit a tx older than this unix time (newest-first stream).
      * Used for “since last Sync, capped at 30d” — not day-by-day calls.
      */
     stopOlderThanUnix?: number;
-    /**
-     * Drop empty / non-archive junk from the retained row set (still scanned
+    /** * Drop empty / non-archive junk from the retained row set (still scanned
      * for known-hash early-stop). Default true for sink grief survival.
      */
     dropNoise?: boolean;

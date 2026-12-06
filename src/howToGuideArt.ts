@@ -1,4 +1,4 @@
-/** Publish-guide ASCII + body copy — peeled from howToGuide. */
+/** Publish-guide ASCII + body copy */
 
 /** Default type-cut for the empty-Open publish guide. */
 export const GUIDE_ASCII_MARK = `

@@ -8,8 +8,7 @@ export type TipToken = {
   decimals: number;
 };
 
-/**
- * PulseChain tip presets — verified 2026-11-20 via RPC + DexScreener.
+/** * PulseChain tip presets — verified 2026-11-20 via RPC + DexScreener.
  * HEX = pHEX state-fork (not Ethereum HEX 0x2b59…f83e…).
  * eHEX = bridged from Ethereum (distinct asset).
  */

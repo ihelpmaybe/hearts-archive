@@ -1,4 +1,4 @@
-﻿import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import type { Hash } from "viem";
 import { ArchiveAppFrame } from "./ArchiveAppFrame";
 import {

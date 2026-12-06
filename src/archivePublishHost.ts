@@ -1,4 +1,4 @@
-/** Publish host bag — peeled from archivePublish. */
+/** Publish host bag */
 import type { Hash } from "viem";
 import type { ArchiveEntry, FrontBidEntry } from "./archive";
 import type { ChunkProgress, PreparedPublish } from "./protocol";

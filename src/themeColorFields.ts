@@ -1,4 +1,4 @@
-/** Theme studio color field catalog — peeled from theme.ts */
+/** Theme studio color field catalog ts */
 
 export const THEME_COLOR_FIELDS: {
   key: string;

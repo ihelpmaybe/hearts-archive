@@ -1,4 +1,4 @@
-/** Font preset type — peeled from themeFonts. */
+/** Font preset type */
 import type { ThemePack } from "./themeTypes";
 
 export type ThemeFontPreset = {

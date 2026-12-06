@@ -1,5 +1,4 @@
-/**
- * Client-side Sync grief filter — ranking still uses real PLS bids;
+/** * Client-side Sync grief filter — ranking still uses real PLS bids;
  * dust / empty calldata junk is dropped so IndexedDB + face stay sane.
  */
 

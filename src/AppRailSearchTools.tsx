@@ -1,4 +1,4 @@
-/** Likes / backup / lab / hash / FAQ — peeled from AppRailSearch. */
+/** Likes / backup / lab / hash / FAQ */
 import { openFaq } from "./FaqPanel";
 import { labOpenedViaQuery } from "./labMode";
 import { parseRouteHash } from "./protocol";

@@ -1,4 +1,4 @@
-/** PublishHost bag — peeled from archiveHostBags. */
+/** PublishHost bag */
 import type { Hash } from "viem";
 import type * as pubApi from "./archivePublish";
 import type { useArchiveComposeState } from "./useArchiveComposeState";

@@ -1,4 +1,4 @@
-/** Theme pack types — peeled from theme.ts */
+/** Theme pack types ts */
 export type ThemePack = {
   id: string;
   name: string;

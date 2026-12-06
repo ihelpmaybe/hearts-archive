@@ -4,8 +4,7 @@ import type { ThemeFontPreset } from "./themeFontTypes";
 import { FONT_PRESETS_PRESS } from "./themeFontPresetsPress";
 import { FONT_PRESETS_DESK } from "./themeFontPresetsDesk";
 
-/**
- * Font packs for Make Theme.
+/** * Font packs for Make Theme.
  * Role map (must stay consistent):
  *   --font-nameplate = masthead title
  *   --font-display   = A1 / section heads

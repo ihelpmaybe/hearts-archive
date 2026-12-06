@@ -1,5 +1,4 @@
-/**
- * Heavy layout / bid sims — catch A1–A3 / B–D edge bugs before the face.
+/** * Heavy layout / bid sims — catch A1–A3 / B–D edge bugs before the face.
  */
 import { describe, expect, it } from "vitest";
 import type { FrontBidEntry } from "./archive";

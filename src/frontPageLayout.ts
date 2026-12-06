@@ -1,4 +1,4 @@
-/** A1–A3 / inside slot layout — peeled from frontPage.ts */
+/** A1–A3 / inside slot layout ts */
 import type { FrontBidEntry } from "./archive";
 import type { SeriesCard } from "./series";
 import {
@@ -9,8 +9,7 @@ import {
   type PressSlot,
 } from "./frontPageTypes";
 
-/**
- * B=0 → "B" … Z=24 → "Z", then AA, AB… (no silent Z collision on huge papers).
+/** * B=0 → "B" … Z=24 → "Z", then AA, AB… (no silent Z collision on huge papers).
  */
 export function sectionLetter(pageIndex: number): string {
   const i = Math.max(0, pageIndex);
@@ -63,8 +62,7 @@ function rankCards(
   });
 }
 
-/**
- * A1–A3 = top three paid bids (front).
+/** * A1–A3 = top three paid bids (front).
  * Rank 4+ → B1…B12, then C1…, D1… (SECTION_PAGE_SIZE each).
  * Unbid stories never take A on an Open paper; they fill B+ after paid ranks.
  */

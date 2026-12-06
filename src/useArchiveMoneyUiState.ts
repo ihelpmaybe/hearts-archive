@@ -5,7 +5,7 @@ import { loadLocalFronts } from "./frontsLocal";
 import { isRetiredFront } from "./retiredFront";
 import { shiftUtcDay, utcTodayKey } from "./editions";
 
-/** Tip / like / A1 chrome state — peeled out of App. */
+/** Tip / like / A1 chrome state */
 export function useArchiveMoneyUiState() {
   const [tipAmount, setTipAmount] = useState("1");
   const [tipTokenId, setTipTokenId] = useState("PLS");

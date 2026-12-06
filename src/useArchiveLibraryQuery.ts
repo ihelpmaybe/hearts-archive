@@ -30,7 +30,7 @@ import {
   type SearchSort,
 } from "./search";
 
-/** Filtered library + press layout + A1 hints — peeled from App. */
+/** Filtered library + press layout + A1 hints */
 export function useArchiveLibraryQuery(opts: {
   entries: ArchiveEntry[];
   fronts: FrontBidEntry[];

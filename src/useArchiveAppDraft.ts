@@ -1,4 +1,4 @@
-/** Draft hydrate wiring — peeled from App. */
+/** Draft hydrate wiring */
 import { useArchiveDraft } from "./useArchiveDraft";
 import type { useArchiveComposeState } from "./useArchiveComposeState";
 import type { useArchiveShellChrome } from "./useArchiveShellChrome";

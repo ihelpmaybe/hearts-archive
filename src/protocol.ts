@@ -1,5 +1,4 @@
-/**
- * Heart’s Archive protocol (PulseChain 369) — wire kind remains pulse-archive
+/** * Heart’s Archive protocol (PulseChain 369) — wire kind remains pulse-archive
  * Read-compatible with Raven-style manifests; write enriched archive manifests to …feed.
  *
  * Peels: protocolConsts · protocolCodec · protocolEngagement · protocolDocTypes ·

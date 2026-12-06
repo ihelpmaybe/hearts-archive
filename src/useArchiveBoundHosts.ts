@@ -1,4 +1,4 @@
-/** Publish + money host factories + bound actions — peeled from App. */
+/** Publish + money host factories + bound actions */
 import type { Hash } from "viem";
 import {
   makeMoneyHost,

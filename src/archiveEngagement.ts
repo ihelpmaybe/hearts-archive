@@ -1,4 +1,4 @@
-/** Like / front-bid collectors — peeled from archive.ts */
+/** Like / front-bid collectors ts */
 import type { Hash, Hex } from "viem";
 import {
   MIN_LIKE_WEI,

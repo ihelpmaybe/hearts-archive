@@ -1,4 +1,4 @@
-/** Fetch / apply / snapshot themes — peeled from theme.ts */
+/** Fetch / apply / snapshot themes ts */
 import type { ThemePack } from "./themeTypes";
 import { THEME_COLOR_KEYS } from "./themeColorFields";
 import { getLocalTheme, slugifyThemeId } from "./themeLocal";

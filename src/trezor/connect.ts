@@ -1,5 +1,4 @@
-/**
- * Real @trezor/connect-web → Bridge. Seed never enters this app.
+/** * Real @trezor/connect-web → Bridge. Seed never enters this app.
  * First UI call must stay in the same turn as the user click (no await before it).
  */
 import TrezorConnect from "@trezor/connect-web";
@@ -52,8 +51,7 @@ export async function warmTrezorConnect(): Promise<void> {
 
 const ACCOUNT_BUNDLE = 8;
 
-/**
- * Must be invoked directly from a click handler (no await before getAddress).
+/** * Must be invoked directly from a click handler (no await before getAddress).
  */
 export function connectTrezorFromGesture(matchAddress?: string): Promise<{
   address0: string;

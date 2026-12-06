@@ -35,7 +35,7 @@ export type AppRailSearchProps = {
   closeReader: () => void;
 };
 
-/** Library Search & tools drawer — peeled from AppRail. */
+/** Library Search & tools drawer */
 export function AppRailSearch(p: AppRailSearchProps) {
   return (
     <details

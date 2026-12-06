@@ -1,4 +1,4 @@
-/** applyLoaded — peeled from archiveLoad. */
+/** applyLoaded */
 import type { Hash } from "viem";
 import { dedupeBySha256, type ArchiveEntry } from "./archive";
 import { isLocalPreviewDoc } from "./uiBits";

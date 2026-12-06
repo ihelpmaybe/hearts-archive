@@ -1,4 +1,4 @@
-/** Library FAQ foot — peeled from LibraryPage. */
+/** Library FAQ foot */
 import { FaqPanel } from "../FaqPanel";
 import { MascotMark } from "../MascotMark";
 

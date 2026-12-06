@@ -1,4 +1,4 @@
-/** Theme boot + local fronts + open-day freshness — peeled from App. */
+/** Theme boot + local fronts + open-day freshness */
 import { useEffect } from "react";
 import type { FrontBidEntry } from "./archive";
 import { isOpenPrintedDay, shiftUtcDay, utcTodayKey } from "./editions";
