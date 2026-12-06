@@ -16,7 +16,7 @@ import { LAB_FROM } from "./uiBits";
 import { sha256Hex } from "./protocol";
 import { GUIDE_ASCII_MARK, publishGuideBody } from "./howToGuideArt";
 
-const GUIDE_TAG = "hearts-archive-publish-howto-v5";
+const GUIDE_TAG = "hearts-archive-publish-howto-v6";
 
 export type HowToGuide = {
   entry: ArchiveEntry;
@@ -63,7 +63,7 @@ export async function buildPublishGuide(
   const filedAt = Math.min(now - 60, start - 60);
   const title = "HOW TO PUBLISH ON THIS PAPER";
   const summary =
-    "No story yet — local publish guide. Desk = DEV ONLY. Real app = Press ZIP → START.cmd.";
+    "No story yet — publish guide. Download Press ZIP → START.cmd on your PC to write.";
 
   const entry: ArchiveEntry = {
     hash,
