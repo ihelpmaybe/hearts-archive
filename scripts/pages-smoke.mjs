@@ -93,13 +93,13 @@ const jsBlob = assets
   .join("\n");
 ok(
   "showcase banner copy",
-  jsBlob.includes("Showcase peek") && jsBlob.includes("wallet front end"),
+  jsBlob.includes("Read + tip here") && jsBlob.includes("Press or Studio ZIP"),
   "Gallery Pages must ship ShowcaseBanner",
 );
 ok(
   "gallery face baked",
   /VITE_ARCHIVE_FACE["']?\s*:\s*["']gallery["']/.test(jsBlob) ||
-    jsBlob.includes('"gallery"') && jsBlob.includes("Showcase peek"),
+    (jsBlob.includes('"gallery"') && jsBlob.includes("Read + tip here")),
   "Pages build should be gallery face",
 );
 
