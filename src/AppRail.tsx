@@ -51,7 +51,7 @@ export function AppRail(props: {
   const p = props;
 
   return (
-    <div className="rail">
+    <nav className="rail" aria-label="Tools">
       {p.tab === "library" && (
         <AppRailSearch
           mobileToolsOpen={p.mobileToolsOpen}
@@ -104,6 +104,6 @@ export function AppRail(props: {
         deskFace={p.deskFace}
         labOn={p.labOn}
       />
-    </div>
+    </nav>
   );
 }

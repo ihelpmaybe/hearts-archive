@@ -67,9 +67,9 @@ export function ArchiveShell({
       <DonateFoot />
 
       <AppMobileTabbar {...mobileTab} />
-      <span className="app-build" aria-hidden="true">
+      <aside className="app-build" aria-hidden="true">
         v{APP_VERSION}
-      </span>
+      </aside>
     </div>
   );
 }
