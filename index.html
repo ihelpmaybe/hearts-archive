@@ -115,8 +115,25 @@
       href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,400&display=swap"
       rel="stylesheet"
     />
-  </head>
+    <link rel="stylesheet" href="https://ihelpmaybe.github.io/kit/guide-bars.css?v=2" />
+</head>
   <body>
+  <header class="board-chrome" id="lt-guide-bars" aria-label="Live prices and news">
+    <div class="ticker" id="lt-live-bar" hidden>
+      <div class="ticker-track" id="lt-live-track"></div>
+    </div>
+    <div class="price-ticker">
+      <div class="price-crawl" aria-label="PulseChain prices">
+        <div class="ticker-track" id="lt-price-track"></div>
+      </div>
+    </div>
+    <div class="news-ticker" id="lt-news-ticker">
+      <div class="news-crawl" aria-label="News">
+        <div class="ticker-track" id="lt-news-track" aria-live="polite"></div>
+      </div>
+    </div>
+  </header>
+
     <noscript>
       Heart’s Archive needs JavaScript. Download the Press ZIP from
       <a href="https://github.com/ihelpmaybe/hearts-archive/releases/latest"
@@ -125,5 +142,6 @@
     </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-  </body>
+    <script src="https://ihelpmaybe.github.io/kit/guide-bars.js?v=2" defer></script>
+</body>
 </html>
